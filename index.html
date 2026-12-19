@@ -1,0 +1,2215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOMAR · Agência de Marketing</title>
+<meta name="description" content="SOMAR Agência de Marketing: leitura de mercado, posicionamento, funil e campanhas com IA. Rio de Janeiro, São Paulo e Curitiba.">
+<meta property="og:title" content="SOMAR · Agência de Marketing">
+<meta property="og:description" content="Quando os mercados hesitam, nossos clientes faturam.">
+<meta name="theme-color" content="#0B1033">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='22 6 60 88'%3E%3Cpath d='M50 10 A24 24 0 0 0 50 58 Z' fill='%237B3FF2'/%3E%3Cpath d='M54 42 A24 24 0 0 1 54 90 Z' fill='%230B1033'/%3E%3C/svg%3E">
+</head>
+<body>
+<!-- =====================================================================
+     SOMAR · site
+     Para achar algo rápido, use Ctrl+F nos marcadores:
+        CONFIGURAÇÃO · ESTILOS · CONTEÚDO · COMPORTAMENTO
+     Fotos ficam na pasta img/.
+     ===================================================================== -->
+
+<!-- ===================== 1. CONFIGURAÇÃO ===================== -->
+<script>
+/* =====================================================================
+   SOMAR · CONFIGURAÇÃO  ←  O ÚNICO BLOCO QUE VOCÊ PRECISA EDITAR
+   Contatos, WhatsApp, Pixel, Google Tag Manager, Analytics, webhook
+   e as imagens do site ficam aqui. Deixe "" para desligar.
+   ===================================================================== */
+window.SOMAR_CONFIG = {
+
+  /* ---------------- 1. SÓCIOS ----------------
+     numero: só dígitos, com 55 + DDD. Ex.: 5521971499387
+     Sem número = o card aparece sem o botão de WhatsApp.          */
+  socios: [
+    {
+      id: "gabriel",
+      nome: "Gabriel de Souza Lima",
+      cargo: "Sócio fundador",
+      // ⚠ CONFERIR: o número tem um dígito a mais (14 dígitos).
+      // Celular BR com 55 + DDD tem 13 dígitos.
+      numero: "55199989677605",
+      mensagem: "Olá, Gabriel! Vim pelo site da SOMAR e quero conversar sobre o meu negócio."
+    },
+    {
+      id: "matheus",
+      nome: "Matheus Muradas",
+      cargo: "Sócio fundador",
+      numero: "5521971499387",
+      mensagem: "Olá, Matheus! Vim pelo site da SOMAR e quero conversar sobre o meu negócio."
+    },
+    {
+      id: "danilo",
+      nome: "Danilo Cruz",
+      cargo: "Sócio fundador",
+      numero: "",
+      mensagem: "Olá, Danilo! Vim pelo site da SOMAR e quero conversar sobre o meu negócio."
+    },
+    {
+      id: "luis",
+      nome: "Luis Armando",
+      cargo: "Sócio fundador",
+      numero: "",
+      mensagem: "Olá, Luis! Vim pelo site da SOMAR e quero conversar sobre o meu negócio."
+    }
+  ],
+
+  /* Quem recebe os botões gerais ("Falar com a SOMAR"):
+     o id de um sócio, ou "alternar" (distribui entre quem tem número) */
+  botoesGerais: "alternar",
+
+  /* ---------------- 2. RASTREAMENTO ---------------- */
+  metaPixelId: "",        // ex.: "123456789012345"
+  gtmId: "",              // ex.: "GTM-XXXXXXX"
+  ga4Id: "",              // ex.: "G-XXXXXXXXXX"  (se usar GTM, deixe vazio)
+
+  /* ---------------- 3. FORMULÁRIO ----------------
+     O formulário sempre abre o WhatsApp com a mensagem pronta.
+     Webhook opcional (Make, Zapier, n8n…): recebe JSON via POST.    */
+  webhookUrl: "",
+
+  /* ---------------- 4. IMAGENS ----------------
+     Caminho ou URL da imagem. Vazio = espaço reservado.             */
+  imagens: {
+    tese:      "",                 // seção "A tese" (1600×1200)
+    fundoCaca: "",                 // fundo da seção "Onde caçamos" (2400×1400)
+    gabriel:   "img/gabriel.jpg",  // retratos (800×1000)
+    matheus:   "img/matheus.jpg",
+    danilo:    "img/danilo.jpg",
+    luis:      "img/luis.jpg"
+  },
+
+  /* ---------------- 5. EFEITOS ---------------- */
+  rolagemSuave: true      // Lenis (rolagem suave, via CDN). false para desligar.
+};
+</script>
+
+<!-- ===================== FONTES ===================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<!-- ===================== 2. ESTILOS ===================== -->
+<style>
+/* ===================== tokens ===================== */
+.somar {
+  --roxo:        #7B3FF2;
+  --roxo-claro:  #B79CFF;
+  --roxo-brilho: #8E5CFF;
+  --azul:        #2F6BFF;
+  --azul-claro:  #7FB6FF;
+  --marinho:     #0B1033;
+  --marinho-2:   #141A45;
+  --preto:       #08080D;
+  --branco:      #FFFFFF;
+  --nevoa:       #F4F3FA;
+  --nevoa-2:     #E9E6F7;
+
+  --tinta:       #0B1033;
+  --tinta-2:     #4B4F66;
+  --tinta-inv:   #FFFFFF;
+  --tinta-inv-2: #A9AECB;
+
+  --veu: linear-gradient(180deg, rgba(11,16,51,.78) 0%, rgba(11,16,51,.92) 100%);
+
+  --grad-ia:    linear-gradient(120deg, #7B3FF2 0%, #2F6BFF 55%, #3DA9FF 100%);
+  --grad-anel:  conic-gradient(from 210deg, #7B3FF2, #2F6BFF, #3DA9FF, #B79CFF, #7B3FF2);
+  --grad-texto: linear-gradient(100deg, #B79CFF 0%, #7FB6FF 100%);
+  --brilho-roxo: radial-gradient(closest-side, rgba(123,63,242,.55), rgba(123,63,242,0));
+  --brilho-azul: radial-gradient(closest-side, rgba(47,107,255,.45), rgba(47,107,255,0));
+  --sombra-1: 0 1px 2px rgba(11,16,51,.06), 0 8px 24px rgba(11,16,51,.08);
+  --sombra-2: 0 2px 4px rgba(11,16,51,.08), 0 24px 60px rgba(11,16,51,.16);
+  --sombra-roxa: 0 18px 50px rgba(123,63,242,.35);
+  --linha-clara: rgba(11,16,51,.10);
+  --linha-escura: rgba(255,255,255,.12);
+
+  --fonte:      "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --peso-leve: 400;
+  --peso-medio: 500;
+  --peso-semi: 600;
+  --peso-forte: 700;
+  --peso-display: 800;
+
+  --t-display: clamp(2.5rem, 1rem + 4.4vw, 5.25rem);
+  --t-h2:      clamp(2rem, 1.1rem + 3.4vw, 4rem);
+  --t-h3:      clamp(1.25rem, 1rem + .9vw, 1.75rem);
+  --t-grande:  clamp(1.125rem, 1rem + .55vw, 1.45rem);
+  --t-corpo:   1.0625rem;
+  --t-pequeno: .9375rem;
+  --t-micro:   .75rem;
+
+  --track-display: -0.045em;
+  --track-h2: -0.035em;
+  --track-eyebrow: 0.22em;
+  --track-logo: 0.1em;
+
+  --e-1: .25rem;
+  --e-2: .5rem;
+  --e-3: .75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4.5rem;
+  --e-9: 6rem;
+  --secao-y: clamp(5rem, 3rem + 7vw, 10rem);
+  --largura: 1240px;
+  --margem: clamp(1.25rem, .5rem + 3vw, 3rem);
+  --nav-h: 68px;
+
+  --raio-1: 8px;
+  --raio-2: 16px;
+  --raio-3: 28px;
+  --raio-pilula: 999px;
+
+  --t-rapido: 180ms;
+  --t-medio: 420ms;
+  --t-lento: 900ms;
+  --curva: cubic-bezier(.2, .7, .1, 1);
+  --curva-mola: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ===================== base ===================== */
+body:has(> .somar) { margin: 0; background: #0B1033; }
+.somar, .somar *, .somar *::before, .somar *::after { box-sizing: border-box; }
+.somar {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: var(--t-corpo);
+  line-height: 1.6;
+  color: var(--tinta);
+  background: var(--nevoa);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+.somar :where(h1, h2, h3, h4, p, figure, ul, ol, blockquote) { margin: 0; padding: 0; }
+.somar :where(ul, ol) { list-style: none; }
+.somar img, .somar svg, .somar canvas { display: block; max-width: 100%; }
+.somar :where(a) { color: inherit; text-decoration: none; }
+.somar button, .somar input, .somar select, .somar textarea { font: inherit; color: inherit; }
+
+.somar h1, .somar h2, .somar h3 {
+  font-weight: var(--peso-display);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.somar h2 { font-size: var(--t-h2); letter-spacing: var(--track-h2); }
+.somar h3 { font-size: var(--t-h3); letter-spacing: -0.02em; line-height: 1.15; }
+.somar p { text-wrap: pretty; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  font-family: var(--fonte-mono);
+  font-size: var(--t-micro);
+  font-weight: var(--peso-medio);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--roxo);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+.escuro .eyebrow { color: var(--roxo-claro); }
+
+.lead { font-size: var(--t-grande); line-height: 1.5; color: var(--tinta-2); }
+.escuro .lead { color: var(--tinta-inv-2); }
+
+.texto-ia {
+  background: var(--grad-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.claro .texto-ia {
+  background: var(--grad-ia);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.secao {
+  position: relative;
+  padding: var(--secao-y) 0;
+  background: var(--nevoa);
+  color: var(--tinta);
+}
+.secao.branca { background: var(--branco); }
+.secao.escuro { background: var(--marinho); color: var(--tinta-inv); }
+.secao.preta  { background: var(--preto);   color: var(--tinta-inv); }
+
+.cont {
+  width: 100%;
+  max-width: calc(var(--largura) + var(--margem) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margem);
+}
+
+.cabeca {
+  display: grid;
+  gap: var(--e-5);
+  max-width: 820px;
+  padding-bottom: var(--e-8);
+}
+.cabeca.centro { margin-inline: auto; text-align: center; justify-items: center; }
+
+.regua { height: 1px; background: var(--linha-clara); border: 0; }
+.escuro .regua { background: var(--linha-escura); }
+
+.btn {
+  --btn-fundo: var(--roxo);
+  --btn-texto: var(--branco);
+  --btn-circ: var(--branco);
+  --btn-seta: var(--roxo);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-4);
+  min-height: 52px;
+  padding: 6px 6px 6px 24px;
+  border: 1px solid var(--btn-fundo);
+  border-radius: var(--raio-pilula);
+  background: var(--btn-fundo);
+  color: var(--btn-texto);
+  font-weight: var(--peso-semi);
+  font-size: var(--t-pequeno);
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background var(--t-medio) var(--curva), color var(--t-medio) var(--curva),
+              box-shadow var(--t-medio) var(--curva), transform var(--t-medio) var(--curva);
+  will-change: transform;
+}
+.btn__circ {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--btn-circ);
+  color: var(--btn-seta);
+  transition: background var(--t-medio) var(--curva), color var(--t-medio) var(--curva);
+}
+.btn__circ svg { width: 16px; height: 16px; transform: rotate(-45deg); transition: transform var(--t-medio) var(--curva); }
+.btn:hover, .btn:focus-visible {
+  background: transparent;
+  color: var(--btn-fundo);
+  box-shadow: var(--sombra-roxa);
+}
+.btn:hover .btn__circ, .btn:focus-visible .btn__circ { background: var(--btn-fundo); color: var(--btn-circ); }
+.btn:hover .btn__circ svg, .btn:focus-visible .btn__circ svg { transform: rotate(0deg); }
+
+.btn--claro {
+  --btn-fundo: var(--branco);
+  --btn-texto: var(--marinho);
+  --btn-circ: var(--marinho);
+  --btn-seta: var(--branco);
+}
+.btn--claro:hover, .btn--claro:focus-visible { color: var(--branco); }
+.btn--contorno {
+  background: transparent;
+  color: currentColor;
+  border-color: var(--linha-escura);
+  --btn-fundo: var(--branco);
+  --btn-circ: rgba(255,255,255,.1);
+  --btn-seta: var(--branco);
+}
+.claro .btn--contorno, .btn--contorno.no-claro {
+  border-color: var(--linha-clara);
+  --btn-fundo: var(--marinho);
+  --btn-circ: var(--nevoa-2);
+  --btn-seta: var(--marinho);
+}
+.btn--contorno:hover, .btn--contorno:focus-visible { background: var(--btn-fundo); color: var(--marinho); }
+.claro .btn--contorno:hover, .btn--contorno.no-claro:hover { color: var(--branco); }
+
+.somar :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--t-medio) var(--curva);
+  padding-bottom: 2px;
+}
+.link:hover, .link:focus-visible { background-size: 100% 1px; }
+
+.slot {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--raio-3);
+  background:
+    radial-gradient(120% 90% at 85% 10%, rgba(123,63,242,.22), transparent 60%),
+    radial-gradient(90% 80% at 10% 100%, rgba(47,107,255,.18), transparent 60%),
+    var(--marinho-2);
+  color: var(--tinta-inv-2);
+  isolation: isolate;
+}
+.slot::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  z-index: -1;
+}
+.slot__rotulo {
+  position: absolute;
+  left: var(--e-5); bottom: var(--e-5);
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  padding: 6px 12px;
+  border: 1px dashed rgba(255,255,255,.28);
+  border-radius: var(--raio-pilula);
+  font-family: var(--fonte-mono);
+  font-size: var(--t-micro);
+  letter-spacing: .08em;
+  color: var(--tinta-inv-2);
+  background: rgba(8,8,13,.35);
+  backdrop-filter: blur(6px);
+}
+.slot img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-lento) var(--curva);
+}
+.slot.tem-foto .slot__rotulo { display: none; }
+.slot.tem-foto:hover img { transform: scale(1.04); }
+
+.so-celular { display: none; }
+@media (max-width: 640px) {
+  .so-celular { display: inline; }
+  .so-pc { display: none; }
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.anim-pronta [data-revela] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--t-lento) var(--curva), transform var(--t-lento) var(--curva);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.anim-pronta [data-revela="mascara"] {
+  transform: none;
+  clip-path: inset(18% 0 18% 0 round var(--raio-3));
+  transition: opacity var(--t-lento) var(--curva), clip-path 1.2s var(--curva);
+}
+.anim-pronta [data-revela].visivel { opacity: 1; transform: none; }
+.anim-pronta [data-revela="mascara"].visivel { clip-path: inset(0 0 0 0 round var(--raio-3)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .somar *, .somar *::before, .somar *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .anim-pronta [data-revela] { opacity: 1; transform: none; clip-path: none; }
+}
+
+/* ===================== site ===================== */
+.simbolo { --s-a: var(--roxo); --s-b: var(--marinho); }
+.simbolo--escuro { --s-a: var(--branco); --s-b: var(--roxo-brilho); }
+
+/* NAVEGAÇÃO */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-h);
+  background: rgba(11,16,51,.55);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  border-bottom: 1px solid var(--linha-escura);
+  color: var(--tinta-inv);
+  transition: transform var(--t-medio) var(--curva), background var(--t-medio) var(--curva);
+}
+.nav.escondida { transform: translateY(-100%); }
+.nav__in { height: 100%; display: flex; align-items: center; gap: var(--e-6); }
+.nav__logo {
+  display: inline-flex; align-items: center; gap: var(--e-3);
+  font-weight: var(--peso-display);
+  letter-spacing: var(--track-logo);
+  font-size: 1.05rem;
+}
+.nav__links { display: flex; gap: var(--e-6); margin-left: auto; font-size: var(--t-pequeno); color: var(--tinta-inv-2); }
+.nav__links a:hover { color: var(--tinta-inv); }
+.nav__cta {
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  min-height: 40px;
+  padding: 0 var(--e-5);
+  border-radius: var(--raio-pilula);
+  background: var(--roxo);
+  color: var(--branco);
+  font-size: var(--t-pequeno);
+  font-weight: var(--peso-semi);
+  transition: background var(--t-rapido), transform var(--t-rapido);
+}
+.nav__cta svg { transition: transform var(--t-medio) var(--curva); }
+.nav__cta:hover { background: var(--azul); }
+.nav__cta:hover svg { transform: translateX(3px); }
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+  .nav__cta { margin-left: auto; }
+}
+
+/* 1 · HERO */
+.hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--nav-h) + var(--e-7)) 0 var(--e-6);
+  background: var(--marinho);
+  color: var(--tinta-inv);
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero__rede { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hero__brilho {
+  position: absolute;
+  z-index: -2;
+  width: min(1100px, 140vw);
+  aspect-ratio: 1;
+  left: 50%; top: 42%;
+  translate: -50% -50%;
+  background: var(--brilho-roxo);
+  filter: blur(10px);
+  opacity: .9;
+}
+.hero__brilho::after {
+  content: "";
+  position: absolute; inset: 15% 0 0 35%;
+  background: var(--brilho-azul);
+}
+.hero__in {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: var(--e-5);
+  flex: 1;
+  justify-content: center;
+}
+.hero__simbolo svg { overflow: visible; filter: drop-shadow(0 0 24px rgba(142,92,255,.55)); }
+.metade--a { fill: var(--branco); }
+.metade--b { fill: var(--roxo-brilho); }
+.anim-pronta .metade { transition: transform 1.4s var(--curva), opacity 1s var(--curva); }
+.anim-pronta .hero:not(.montado) .metade--a { transform: translate(-14px, -10px); opacity: 0; }
+.anim-pronta .hero:not(.montado) .metade--b { transform: translate(14px, 10px); opacity: 0; }
+
+/* círculos dos sócios estilo stories, com anel na identidade SOMAR */
+.stories {
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 2.6vw, 30px);
+}
+.story {
+  display: grid;
+  justify-items: center;
+  gap: var(--e-2);
+  font-size: var(--t-micro);
+  font-weight: var(--peso-semi);
+  color: var(--tinta-inv-2);
+  transition: color var(--t-rapido);
+}
+.story:hover { color: var(--tinta-inv); }
+.story__anel {
+  position: relative;
+  width: clamp(64px, 7.5vw, 92px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 3px;
+  isolation: isolate;
+}
+.story__anel::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: var(--grad-anel);
+  z-index: -1;
+  animation: girar 6s linear infinite;
+  box-shadow: 0 0 22px rgba(123,63,242,.45);
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+.story__anel img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--marinho);
+  background: var(--marinho-2);
+  transition: transform var(--t-medio) var(--curva-mola);
+}
+.story:hover .story__anel img { transform: scale(1.06); }
+.anim-pronta .story {
+  opacity: 0;
+  transform: translateY(14px) scale(.9);
+  transition: opacity .8s var(--curva), transform .8s var(--curva-mola), color var(--t-rapido);
+  transition-delay: calc(var(--i) * 90ms + 150ms);
+}
+.anim-pronta .hero.montado .story { opacity: 1; transform: none; }
+
+.hero__titulo {
+  font-size: var(--t-display);
+  letter-spacing: var(--track-display);
+  line-height: .98;
+}
+.hero__titulo .palavra { display: inline-block; }
+.anim-pronta .hero__titulo .palavra {
+  opacity: 0;
+  transform: translateY(.35em);
+  filter: blur(8px);
+  transition: opacity .9s var(--curva), transform .9s var(--curva), filter .9s var(--curva);
+  transition-delay: calc(var(--w) * 70ms + 250ms);
+}
+.anim-pronta .hero.montado .hero__titulo .palavra { opacity: 1; transform: none; filter: none; }
+
+.hero__lead { max-width: 640px; }
+.hero__botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); padding-top: var(--e-3); }
+
+.hero__alvos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-5);
+  padding-top: var(--e-7);
+  font-size: var(--t-pequeno);
+  color: var(--tinta-inv-2);
+}
+.hero__alvos li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--e-3);
+  align-items: center;
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--linha-escura);
+}
+.hero__alvos svg { grid-row: span 2; width: 30px; height: 30px; color: var(--roxo-claro); }
+.hero__alvos li:nth-child(2) svg { color: var(--azul-claro); }
+.hero__alvos li:nth-child(3) svg { color: var(--branco); }
+.hero__alvos b { color: var(--tinta-inv); font-weight: var(--peso-semi); }
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: calc(100svh);
+    padding-top: calc(var(--nav-h) + var(--e-5));
+    justify-content: flex-start;
+  }
+  .hero__in { align-items: flex-start; text-align: left; gap: var(--e-4); }
+  .hero__simbolo { display: none; }
+  .stories { justify-content: flex-start; gap: 12px; }
+  .story__anel { width: 62px; }
+  .hero__botoes { justify-content: flex-start; margin-top: auto; width: 100%; }
+  .hero__botoes .btn { flex: 1 1 100%; justify-content: space-between; }
+  .hero__alvos { grid-template-columns: minmax(0, 1fr); gap: var(--e-3); padding-top: var(--e-6); }
+  .hero__alvos li:nth-child(n+2) { display: none; }
+}
+
+/* PALCO */
+.palco { position: relative; z-index: 1; display: block; }
+.palco > .secao:first-child {
+  border-radius: var(--raio-3) var(--raio-3) 0 0;
+  box-shadow: 0 -30px 60px rgba(8,8,13,.35);
+}
+
+/* 2 · MANIFESTO */
+.manifesto { padding: var(--secao-y) 0; }
+.manifesto__texto {
+  max-width: 1080px;
+  font-size: clamp(1.9rem, 1rem + 3.6vw, 4.2rem);
+  font-weight: var(--peso-display);
+  letter-spacing: var(--track-h2);
+  line-height: 1.08;
+  text-wrap: balance;
+  color: var(--tinta);
+}
+.manifesto__texto .palavra { transition: opacity var(--t-rapido) linear, color var(--t-rapido) linear; }
+.anim-pronta .manifesto__texto .palavra { opacity: .14; }
+.anim-pronta .manifesto__texto .palavra.acesa { opacity: 1; }
+.manifesto__texto .palavra.destaque { color: var(--roxo); }
+
+/* 3 · A TESE */
+.tese__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--e-8);
+  align-items: center;
+}
+.tese__texto { display: grid; gap: var(--e-5); }
+.tese__passos { display: grid; gap: var(--e-2); padding-top: var(--e-3); }
+.tese__passos li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--e-3);
+  padding: var(--e-4) 0;
+  border-top: 1px solid var(--linha-clara);
+  font-weight: var(--peso-medio);
+}
+.tese__passos span { font-family: var(--fonte-mono); font-size: var(--t-micro); color: var(--roxo); padding-top: .3em; }
+.tese__citacao {
+  margin-top: var(--e-4);
+  padding-left: var(--e-5);
+  border-left: 2px solid var(--roxo);
+  font-size: var(--t-h3);
+  font-weight: var(--peso-forte);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.tese__foto { aspect-ratio: 4 / 5; }
+@media (max-width: 900px) {
+  .tese__grade { grid-template-columns: minmax(0, 1fr); gap: var(--e-7); }
+  .tese__foto { aspect-ratio: 4 / 3; }
+}
+
+/* 4 · O X */
+.x { overflow: hidden; isolation: isolate; }
+.x__brilho {
+  position: absolute; z-index: -1;
+  width: 900px; aspect-ratio: 1;
+  left: 50%; top: 30%;
+  translate: -50% -50%;
+  background: var(--brilho-roxo);
+  opacity: .6;
+}
+.equacao {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  gap: .2em .45em;
+  font-family: var(--fonte-mono);
+  font-size: clamp(1.6rem, .9rem + 3.4vw, 4rem);
+  font-weight: var(--peso-medio);
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+.equacao__x {
+  font-family: var(--fonte);
+  font-weight: var(--peso-display);
+  font-size: 1.5em;
+  background: var(--grad-texto);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.equacao__op { color: var(--tinta-inv-2); }
+.equacao__termo { color: var(--tinta-inv); position: relative; }
+.equacao__termo::after {
+  content: "";
+  position: absolute; right: -.12em; top: .12em; bottom: .12em;
+  width: 2px; background: var(--roxo-claro);
+  opacity: 0;
+}
+.equacao__termo.digitando::after { opacity: 1; animation: piscar .8s steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }
+.equacao__nota {
+  padding-top: var(--e-4);
+  text-align: center;
+  font-family: var(--fonte-mono);
+  font-size: var(--t-micro);
+  letter-spacing: .06em;
+  color: var(--tinta-inv-2);
+}
+.x__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-4);
+  padding-top: var(--e-8);
+}
+.cartao-ia {
+  position: relative;
+  display: grid; gap: var(--e-3); align-content: start;
+  padding: var(--e-6);
+  border-radius: var(--raio-3);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid var(--linha-escura);
+  transition: border-color var(--t-medio) var(--curva), transform var(--t-medio) var(--curva);
+  transform-style: preserve-3d;
+}
+.cartao-ia::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background: var(--grad-ia);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity var(--t-medio) var(--curva);
+}
+.cartao-ia:hover::before { opacity: 1; }
+.cartao-ia__ic { width: 36px; height: 36px; color: var(--roxo-claro); }
+.cartao-ia:nth-child(2) .cartao-ia__ic { color: var(--azul-claro); }
+.cartao-ia:nth-child(3) .cartao-ia__ic { color: var(--branco); }
+.cartao-ia p { color: var(--tinta-inv-2); }
+@media (max-width: 860px) { .x__cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* 5 · OS 3P */
+.tresp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-4); }
+.p-card {
+  display: grid; gap: var(--e-3); align-content: start;
+  padding: var(--e-4) var(--e-4) var(--e-6);
+  border-radius: var(--raio-3);
+  background: var(--nevoa);
+  border: 1px solid var(--linha-clara);
+  transition: box-shadow var(--t-medio) var(--curva), transform var(--t-medio) var(--curva);
+}
+.p-card:hover { box-shadow: var(--sombra-2); }
+.p-card > :not(.p-card__ilus) { padding-inline: var(--e-3); }
+.p-card__ilus {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--raio-2);
+  background:
+    radial-gradient(80% 90% at 80% 10%, rgba(123,63,242,.28), transparent 65%),
+    var(--marinho);
+  display: grid; place-items: center;
+  margin-bottom: var(--e-3);
+  overflow: hidden;
+}
+.p-card__num { font-family: var(--fonte-mono); font-size: var(--t-micro); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); padding-top: var(--e-2); }
+.p-card__num b { color: var(--roxo); font-weight: var(--peso-medio); }
+.p-card p:last-child { color: var(--tinta-2); }
+@media (max-width: 960px) { .tresp { grid-template-columns: minmax(0, 1fr); } }
+
+.ilus { width: 88%; height: auto; overflow: visible; }
+.ilus__grade path { stroke: var(--linha-escura); stroke-width: 1; fill: none; }
+.ilus__traco { fill: none; stroke: var(--roxo-claro); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ilus__futuro { fill: none; stroke: var(--azul-claro); stroke-width: 2; stroke-dasharray: 4 6; opacity: 0; }
+.ilus__ponto { fill: var(--branco); opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.ilus__ponto--alvo { fill: var(--azul-claro); filter: drop-shadow(0 0 8px rgba(127,182,255,.9)); }
+.visivel .ilus__traco { transition: stroke-dashoffset 1.6s var(--curva) .2s; stroke-dashoffset: 0; }
+.visivel .ilus__futuro { transition: opacity .6s 1.4s; opacity: 1; }
+.visivel .ilus__ponto { transition: transform .5s var(--curva-mola), opacity .3s; transition-delay: var(--d); opacity: 1; transform: scale(1); }
+.visivel .ilus__ponto--alvo { animation: pulsar 2.4s 2s infinite; }
+@keyframes pulsar { 50% { transform: scale(1.35); } }
+
+.ilus__alvo circle { fill: none; stroke: var(--tinta-inv-2); stroke-width: 1.5; opacity: .5; }
+.ilus__alvo .ilus__miolo { fill: var(--roxo-claro); stroke: none; opacity: 1; }
+.ilus__fonte { fill: var(--branco); filter: drop-shadow(0 0 10px rgba(255,255,255,.8)); }
+.ilus__facho { transform-origin: 44px 75px; transform: rotate(-38deg); opacity: .2; }
+.visivel .ilus__facho { animation: varrer 3.6s var(--curva) .3s both; }
+@keyframes varrer {
+  0%   { transform: rotate(-38deg); opacity: .2; }
+  45%  { transform: rotate(22deg);  opacity: .7; }
+  100% { transform: rotate(0deg);   opacity: 1; }
+}
+
+.ilus__funil { fill: none; stroke: var(--tinta-inv-2); stroke-width: 2; stroke-linejoin: round; }
+.ilus__gota { fill: var(--roxo-claro); opacity: 0; }
+.ilus__gota:nth-of-type(even) { fill: var(--azul-claro); }
+.ilus__caixa { fill: var(--roxo); }
+.visivel .ilus__gota { animation: cair 2s var(--curva) infinite; animation-delay: var(--d); }
+@keyframes cair {
+  0%   { opacity: 0; transform: translate(var(--x), 0); }
+  15%  { opacity: 1; transform: translate(var(--x), 14px); }
+  55%  { transform: translate(0, 70px); }
+  90%  { opacity: 1; transform: translate(0, 124px); }
+  100% { opacity: 0; transform: translate(0, 128px); }
+}
+.p-card:not(.visivel) .ilus__gota { animation-play-state: paused; }
+
+/* ESTEIRA */
+.esteira {
+  position: relative;
+  z-index: 1;
+  padding: var(--e-6) 0;
+  background: var(--branco);
+  border-top: 1px solid var(--linha-clara);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.esteira:active { cursor: grabbing; }
+.esteira__trilho {
+  display: flex; align-items: center; gap: var(--e-6);
+  width: max-content;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  font-weight: var(--peso-display);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  will-change: transform;
+}
+.esteira__trilho span:nth-of-type(odd) { color: var(--tinta); }
+.esteira__trilho span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1.2px var(--tinta); }
+.esteira__trilho i { width: 14px; height: 14px; border-radius: 4px; background: var(--grad-ia); flex: none; transform: rotate(45deg); }
+
+/* 6 · ONDE CAÇAMOS */
+.caca { overflow: hidden; isolation: isolate; }
+.secao__fundo {
+  position: absolute; inset: 0; z-index: -2;
+  background:
+    radial-gradient(60% 70% at 80% 20%, rgba(47,107,255,.35), transparent 60%),
+    radial-gradient(50% 60% at 10% 90%, rgba(123,63,242,.4), transparent 60%),
+    var(--marinho);
+}
+.secao__fundo img { width: 100%; height: 110%; object-fit: cover; will-change: transform; }
+.secao__veu { position: absolute; inset: 0; z-index: -1; background: var(--veu); opacity: 0; }
+.caca.tem-foto .secao__veu { opacity: 1; }
+.caca__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-4); }
+.vidro {
+  display: grid; gap: var(--e-3); align-content: start;
+  padding: var(--e-6);
+  border-radius: var(--raio-3);
+  background: rgba(20,26,69,.55);
+  border: 1px solid var(--linha-escura);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: transform var(--t-medio) var(--curva), background var(--t-medio) var(--curva);
+}
+.vidro:hover { transform: translateY(-6px); background: rgba(20,26,69,.8); }
+.vidro__ic { width: 44px; height: 44px; }
+.vidro__ic--ouro { color: var(--roxo-claro); }
+.vidro__ic--bronze { color: var(--azul-claro); }
+.vidro__ic--azul { color: var(--branco); }
+.vidro__tag { font-family: var(--fonte-mono); font-size: var(--t-micro); letter-spacing: .14em; text-transform: uppercase; color: var(--roxo-claro); }
+.vidro p:last-child { color: var(--tinta-inv-2); }
+@media (max-width: 900px) { .caca__cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* 7 · ENTREGAS */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(220px, auto);
+  gap: var(--e-4);
+}
+.bento__item {
+  display: grid; gap: var(--e-3); align-content: start;
+  padding: var(--e-6);
+  border-radius: var(--raio-3);
+  background: var(--branco);
+  border: 1px solid var(--linha-clara);
+  transition: box-shadow var(--t-medio) var(--curva), transform var(--t-medio) var(--curva);
+}
+.bento__item:hover { box-shadow: var(--sombra-2); }
+.bento__item svg { width: 32px; height: 32px; color: var(--roxo); margin-bottom: var(--e-3); }
+.bento__item p { color: var(--tinta-2); font-size: var(--t-pequeno); }
+.bento__item--ia {
+  grid-column: span 3;
+  background: var(--marinho);
+  color: var(--tinta-inv);
+  border-color: transparent;
+  background-image: radial-gradient(80% 120% at 100% 0%, rgba(123,63,242,.45), transparent 60%);
+}
+.bento__item--ia svg { color: var(--roxo-claro); }
+.bento__item--ia p { color: var(--tinta-inv-2); }
+@media (max-width: 1000px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento__item--ia, .bento__item--largo { grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  .bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .bento__item--ia, .bento__item--largo { grid-column: auto; grid-row: auto; }
+}
+
+.compara {
+  margin-top: var(--e-8);
+  border-radius: var(--raio-3);
+  background: var(--branco);
+  border: 1px solid var(--linha-clara);
+  overflow: hidden;
+}
+.compara__linha {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1fr);
+  border-top: 1px solid var(--linha-clara);
+}
+.compara__linha span { padding: var(--e-5) var(--e-6); }
+.compara__linha span:first-child { font-family: var(--fonte-mono); font-size: var(--t-micro); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); padding-top: calc(var(--e-5) + .3em); }
+.compara__linha span:nth-child(2) { color: var(--tinta-2); }
+.compara__linha span:nth-child(3) { font-weight: var(--peso-semi); background: rgba(123,63,242,.06); }
+.compara__cab { border-top: 0; font-weight: var(--peso-forte); }
+.compara__cab span:nth-child(3) { color: var(--roxo); }
+@media (max-width: 720px) {
+  .compara__linha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .compara__linha span:first-child { grid-column: 1 / -1; padding-bottom: 0; }
+  .compara__cab span:first-child { display: none; }
+  .compara__linha span { padding: var(--e-4); }
+}
+
+/* 8 · COMO NASCEU */
+.origem__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--e-8);
+  align-items: center;
+}
+.origem__texto { display: grid; gap: var(--e-5); }
+.origem__texto > p:last-child { color: var(--tinta-inv-2); }
+.origem__simbolo { display: grid; justify-items: center; gap: var(--e-5); }
+.montagem { width: min(260px, 60vw); overflow: visible; }
+.montagem__a { fill: var(--branco); }
+.montagem__b { fill: var(--roxo); }
+.anim-pronta .montagem path { transition: transform 1.6s var(--curva) .3s; }
+.anim-pronta .origem__simbolo:not(.visivel) .montagem__a { transform: translate(-40px, -30px); }
+.anim-pronta .origem__simbolo:not(.visivel) .montagem__b { transform: translate(40px, 30px); }
+.montagem__legenda { display: flex; align-items: center; gap: var(--e-4); font-family: var(--fonte-mono); font-size: var(--t-pequeno); color: var(--tinta-inv-2); }
+.montagem__legenda span { display: inline-flex; align-items: center; gap: var(--e-2); }
+.montagem__mais { color: var(--tinta-inv); font-size: 1.4em; }
+.ponto { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.ponto--branco { background: var(--branco); }
+.ponto--roxo { background: var(--roxo); }
+
+.cadeia {
+  position: relative;
+  margin-top: var(--e-9);
+  padding: var(--e-6);
+  border-radius: var(--raio-3);
+  border: 1px solid var(--linha-escura);
+  background: rgba(255,255,255,.03);
+}
+.cadeia__titulo { font-family: var(--fonte-mono); font-size: var(--t-micro); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-inv-2); padding-bottom: var(--e-5); }
+.cadeia__elos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--e-3); }
+.cadeia__elos li {
+  display: grid; gap: var(--e-1);
+  padding: var(--e-4);
+  border-radius: var(--raio-2);
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--linha-escura);
+}
+.cadeia__elos b { font-weight: var(--peso-semi); }
+.cadeia__elos span { font-size: var(--t-pequeno); color: var(--tinta-inv-2); }
+.cadeia__elos .cadeia__nos { background: var(--roxo); border-color: var(--roxo); box-shadow: var(--sombra-roxa); }
+.cadeia__elos .cadeia__nos span { color: var(--branco); }
+.cadeia__seta {
+  position: relative;
+  height: 2px;
+  margin-top: var(--e-6);
+  background: var(--linha-escura);
+  overflow: visible;
+}
+.cadeia__seta::before {
+  content: "";
+  position: absolute; right: 0; top: 0; height: 2px; width: 100%;
+  background: var(--grad-ia);
+  transform-origin: right;
+  transform: scaleX(0);
+  transition: transform 1.8s var(--curva) .4s;
+}
+.cadeia.visivel .cadeia__seta::before { transform: scaleX(1); }
+.cadeia__seta span {
+  position: absolute; right: 0; top: var(--e-3);
+  font-family: var(--fonte-mono); font-size: var(--t-micro); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--roxo-claro);
+}
+.cadeia__seta span::before { content: "← "; }
+@media (max-width: 900px) {
+  .origem__grade { grid-template-columns: minmax(0, 1fr); }
+  .cadeia__elos { grid-template-columns: minmax(0, 1fr); }
+  .cadeia__elos li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: var(--e-4); }
+}
+
+.origem__fim {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--e-7);
+  align-items: center;
+  padding-top: var(--e-9);
+}
+.origem__nome { display: grid; gap: var(--e-5); font-size: var(--t-grande); line-height: 1.5; }
+.origem__cidades { font-family: var(--fonte-mono); font-size: var(--t-micro); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-inv-2); }
+@media (max-width: 900px) { .origem__fim { grid-template-columns: minmax(0, 1fr); } }
+
+/* carrossel dos sócios (passa sozinho) */
+.carrossel {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--raio-3);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 85% 10%, rgba(123,63,242,.25), transparent 60%),
+    var(--marinho-2);
+  border: 1px solid var(--linha-escura);
+}
+.carrossel::before, .carrossel::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; z-index: 2;
+  width: 12%;
+  pointer-events: none;
+}
+.carrossel::before { left: 0; background: linear-gradient(90deg, var(--marinho-2), transparent); }
+.carrossel::after { right: 0; background: linear-gradient(-90deg, var(--marinho-2), transparent); }
+.carrossel__trilho {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  padding: var(--e-4) 0;
+  animation: rolar 30s linear infinite;
+}
+.carrossel:hover .carrossel__trilho { animation-play-state: paused; }
+@keyframes rolar { to { transform: translateX(-50%); } }
+.carrossel__item {
+  position: relative;
+  flex: none;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  margin-right: var(--e-4);
+  border-radius: var(--raio-2);
+  overflow: hidden;
+  background: var(--marinho);
+}
+.carrossel__item img { width: 100%; height: 100%; object-fit: cover; }
+.carrossel__item figcaption {
+  position: absolute; inset: auto 0 0 0;
+  padding: var(--e-6) var(--e-4) var(--e-4);
+  background: linear-gradient(0deg, rgba(8,8,13,.85), transparent);
+  display: grid; gap: 2px;
+  font-weight: var(--peso-forte);
+  font-size: var(--t-pequeno);
+  line-height: 1.2;
+}
+.carrossel__item figcaption small {
+  font-family: var(--fonte-mono);
+  font-size: .65rem;
+  font-weight: var(--peso-medio);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--roxo-claro);
+}
+@media (max-width: 640px) { .carrossel { aspect-ratio: 4 / 3; } }
+
+/* 9 · AXIOMAS */
+.axiomas { background: var(--nevoa); }
+.axiomas__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--e-8);
+  align-items: start;
+}
+.axiomas__cab { display: grid; gap: var(--e-5); position: sticky; top: calc(var(--nav-h) + var(--e-6)); }
+.axiomas__lista li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--e-4);
+  padding: var(--e-5) 0;
+  border-top: 1px solid var(--linha-clara);
+  font-size: var(--t-grande);
+  line-height: 1.45;
+  color: var(--tinta-2);
+  transition: color var(--t-medio);
+}
+.axiomas__lista li:hover { color: var(--tinta); }
+.axiomas__lista span {
+  font-weight: var(--peso-display);
+  font-size: 1.6em;
+  line-height: 1;
+  background: var(--grad-ia);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.axiomas__lista b { color: var(--tinta); font-weight: var(--peso-forte); }
+@media (max-width: 900px) {
+  .axiomas__grade { grid-template-columns: minmax(0, 1fr); gap: var(--e-6); }
+  .axiomas__cab { position: static; }
+}
+
+/* 10 · CONTATO */
+.contato { overflow: hidden; isolation: isolate; }
+.contato__brilho {
+  position: absolute; z-index: -1;
+  width: 1000px; aspect-ratio: 1;
+  left: 50%; top: 0;
+  translate: -50% -40%;
+  background: var(--brilho-roxo);
+}
+.socios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-4);
+  max-width: 980px;
+  margin-inline: auto;
+}
+.socio {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  align-items: stretch;
+  border-radius: var(--raio-3);
+  background: var(--marinho-2);
+  border: 1px solid var(--linha-escura);
+  overflow: hidden;
+  transition: transform var(--t-medio) var(--curva), border-color var(--t-medio);
+}
+.socio:hover { transform: translateY(-6px); border-color: rgba(183,156,255,.45); }
+.socio__foto { border-radius: 0; aspect-ratio: 4 / 5; }
+.slot__iniciais {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: 3rem; font-weight: var(--peso-display); letter-spacing: -0.04em;
+  color: rgba(255,255,255,.18);
+}
+.slot.tem-foto .slot__iniciais { display: none; }
+.socio__info { display: grid; align-content: end; gap: var(--e-3); padding: var(--e-5); }
+.socio__cargo { font-family: var(--fonte-mono); font-size: var(--t-micro); letter-spacing: .14em; text-transform: uppercase; color: var(--roxo-claro); }
+.socio__nome { font-size: var(--t-h3); }
+.socio__btn { margin-top: var(--e-3); justify-content: space-between; }
+@media (max-width: 860px) {
+  .socios { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .socio { grid-template-columns: minmax(0, 1fr); }
+  .socio__foto { aspect-ratio: 16 / 11; }
+}
+
+.form {
+  max-width: 980px;
+  margin: var(--e-8) auto 0;
+  padding: var(--e-6);
+  border-radius: var(--raio-3);
+  border: 1px solid var(--linha-escura);
+  background: rgba(255,255,255,.03);
+  display: grid; gap: var(--e-5);
+}
+.form__titulo { font-weight: var(--peso-forte); font-size: var(--t-grande); }
+.form__campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4); }
+.campo { display: grid; gap: var(--e-2); font-size: var(--t-pequeno); color: var(--tinta-inv-2); }
+.campo input, .campo select {
+  min-height: 52px;
+  padding: 0 var(--e-4);
+  border-radius: var(--raio-2);
+  border: 1px solid var(--linha-escura);
+  background: rgba(8,8,13,.45);
+  color: var(--tinta-inv);
+  font-size: var(--t-corpo);
+  transition: border-color var(--t-rapido), box-shadow var(--t-rapido);
+}
+.campo select option { background: var(--marinho); }
+.campo input:focus, .campo select:focus { outline: none; border-color: var(--roxo-claro); box-shadow: 0 0 0 4px rgba(123,63,242,.25); }
+.campo input[aria-invalid="true"] { border-color: var(--roxo-claro); }
+.form .btn { justify-self: start; }
+.form__aviso { font-size: var(--t-pequeno); color: var(--roxo-claro); min-height: 1.4em; }
+@media (max-width: 640px) {
+  .form__campos { grid-template-columns: minmax(0, 1fr); }
+  .form .btn { justify-self: stretch; justify-content: space-between; }
+}
+
+/* RODAPÉ */
+.rodape {
+  position: relative; z-index: 1;
+  padding: var(--e-9) 0 var(--e-7);
+  background: var(--preto);
+  color: var(--tinta-inv);
+  border-top: 1px solid var(--linha-escura);
+}
+.rodape__in { display: grid; justify-items: center; gap: var(--e-5); text-align: center; }
+.logo-vertical { display: grid; justify-items: center; gap: var(--e-3); }
+.logo-vertical__nome { font-weight: var(--peso-display); font-size: 2.4rem; line-height: .9; letter-spacing: var(--track-logo); padding-left: var(--track-logo); }
+.logo-vertical__sub { font-size: .7rem; font-weight: var(--peso-semi); letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; color: var(--roxo-claro); }
+.rodape__cidades, .rodape__copy { font-size: var(--t-pequeno); color: var(--tinta-inv-2); }
+.rodape__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-5); font-size: var(--t-pequeno); }
+
+/* BOTÃO FLUTUANTE */
+.flutua {
+  position: fixed;
+  right: var(--e-5); bottom: var(--e-5);
+  z-index: 60;
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  min-height: 52px;
+  padding: 0 var(--e-5) 0 var(--e-4);
+  border-radius: var(--raio-pilula);
+  background: var(--roxo);
+  color: var(--branco);
+  font-weight: var(--peso-semi);
+  font-size: var(--t-pequeno);
+  box-shadow: var(--sombra-roxa);
+  transform: translateY(140%);
+  transition: transform var(--t-medio) var(--curva), background var(--t-rapido);
+}
+.flutua svg { width: 22px; height: 22px; }
+.flutua.ativa { transform: none; }
+.flutua:hover { background: var(--azul); }
+@media (max-width: 640px) { .flutua span { display: none; } .flutua { padding: 0; width: 56px; justify-content: center; } }
+
+.elementor-widget-html:has(.somar) { width: 100%; }
+body.admin-bar .somar .nav { top: 32px; }
+</style>
+
+<!-- ===================== 3. CONTEÚDO ===================== -->
+<div class="somar" id="topo">
+
+<header class="nav" data-nav>
+  <div class="cont nav__in">
+    <a class="nav__logo" href="#topo" aria-label="SOMAR, voltar ao topo">
+      <svg class="simbolo simbolo--escuro" viewBox="0 0 60 88" width="18" height="26" aria-hidden="true"><use href="#i-s"/></svg>
+      <span>SOMAR</span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a class="link" href="#tese">A tese</a>
+      <a class="link" href="#fazemos">O que fazemos</a>
+      <a class="link" href="#entregas">Entregas</a>
+      <a class="link" href="#origem">Como nasceu</a>
+    </nav>
+    <a class="nav__cta" href="#contato" data-whats="geral">
+      Fale conosco
+      <svg aria-hidden="true" width="14" height="14"><use href="#i-seta"/></svg>
+    </a>
+  </div>
+</header>
+
+<!-- 1 · HERO -->
+<section class="hero escuro" aria-labelledby="hero-titulo">
+  <canvas class="hero__rede" data-rede aria-hidden="true"></canvas>
+  <div class="hero__brilho" aria-hidden="true"></div>
+
+  <div class="cont hero__in">
+    <div class="hero__simbolo" aria-hidden="true">
+      <svg viewBox="22 6 60 88" width="52" height="76">
+        <path class="metade metade--a" d="M50 10 A24 24 0 0 0 50 58 Z"/>
+        <path class="metade metade--b" d="M54 42 A24 24 0 0 1 54 90 Z"/>
+      </svg>
+    </div>
+
+    <!-- sócios em círculos estilo stories -->
+    <ul class="stories" aria-label="Sócios fundadores">
+      <li><a class="story" href="#contato" style="--i:0"><span class="story__anel"><img src="img/gabriel-perfil.jpg" alt="Gabriel de Souza Lima" width="240" height="240"></span>Gabriel</a></li>
+      <li><a class="story" href="#contato" style="--i:1"><span class="story__anel"><img src="img/matheus-perfil.jpg" alt="Matheus Muradas" width="240" height="240"></span>Matheus</a></li>
+      <li><a class="story" href="#contato" style="--i:2"><span class="story__anel"><img src="img/danilo-perfil.jpg" alt="Danilo Cruz" width="240" height="240"></span>Danilo</a></li>
+      <li><a class="story" href="#contato" style="--i:3"><span class="story__anel"><img src="img/luis-perfil.jpg" alt="Luis Armando" width="240" height="240"></span>Luis</a></li>
+    </ul>
+
+    <p class="eyebrow">Agência de marketing movida a IA</p>
+
+    <h1 id="hero-titulo" class="hero__titulo" data-palavras>
+      Quando os mercados hesitam,<br class="so-pc">
+      nossos clientes <span class="texto-ia">faturam.</span>
+    </h1>
+
+    <p class="lead hero__lead">
+      O dinheiro sempre avisa para onde vai.<br class="so-pc">
+      Marketing é decidir primeiro em que caixa ele&nbsp;para.
+    </p>
+
+    <div class="hero__botoes">
+      <a class="btn" href="#contato" data-whats="geral">
+        Conversar no WhatsApp
+        <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
+      </a>
+      <a class="btn btn--contorno" href="#tese">
+        Ver como pensamos
+        <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
+      </a>
+    </div>
+  </div>
+
+  <ul class="cont hero__alvos" aria-label="Dois alvos e um instrumento">
+    <li><svg aria-hidden="true"><use href="#i-lebre"/></svg><b>A lebre</b><span>o mercado que está nascendo</span></li>
+    <li><svg aria-hidden="true"><use href="#i-touro"/></svg><b>O touro com fenda</b><span>o líder com uma brecha</span></li>
+    <li><svg aria-hidden="true"><use href="#i-farol"/></svg><b>O farol</b><span>a IA que ilumina antes</span></li>
+  </ul>
+</section>
+
+<main class="palco">
+
+<!-- 2 · MANIFESTO -->
+<section class="secao branca manifesto" aria-label="Manifesto">
+  <div class="cont">
+    <p class="manifesto__texto" data-acende>
+      Agência é antecipar onde o dinheiro vai chegar. Ver antes, chegar primeiro.
+      Com a vitrine certa, o anúncio certo e o funil pronto para vender.
+    </p>
+  </div>
+</section>
+
+<!-- 3 · A TESE -->
+<section class="secao claro tese" id="tese" aria-labelledby="tese-titulo">
+  <div class="cont tese__grade">
+    <div class="tese__texto">
+      <p class="eyebrow" data-revela>A tese</p>
+      <h2 id="tese-titulo" data-revela style="--i:1">O dinheiro não para de&nbsp;circular. Ele só muda de&nbsp;caixa.</h2>
+      <p class="lead" data-revela style="--i:2">
+        A economia anda em marés: sobe, desce e tem tábuas. Enquanto houver gente
+        e recursos, haverá trabalho, dinheiro e comércio. O resto é alarme,
+        e o alarme é o melhor momento do&nbsp;marketing.
+      </p>
+      <ol class="tese__passos">
+        <li data-revela style="--i:3"><span>01</span>Na incerteza, todo mundo quer parecer grande.</li>
+        <li data-revela style="--i:4"><span>02</span>Para parecer grande, tudo precisa virar acontecimento: lançamento, oferta, experiência.</li>
+        <li data-revela style="--i:5"><span>03</span>Acontecimento é comunicação. E comunicação é o que a SOMAR faz.</li>
+      </ol>
+      <blockquote class="tese__citacao" data-revela>
+        A escolha nunca é entre arriscar ou não. É entre arriscar no escuro ou com a
+        <span class="texto-ia">lanterna na mão.</span>
+      </blockquote>
+    </div>
+    <figure class="slot tese__foto" data-slot="tese" data-revela="mascara">
+      <span class="slot__rotulo">Imagem · equipe ou ambiente de trabalho</span>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 · O X DA AGÊNCIA -->
+<section class="secao escuro x" aria-labelledby="x-titulo">
+  <div class="x__brilho" aria-hidden="true"></div>
+  <div class="cont">
+    <div class="cabeca centro">
+      <p class="eyebrow" data-revela>O X da agência</p>
+      <h2 id="x-titulo" data-revela style="--i:1">Cálculo e desejo quase nunca andam juntos. <span class="texto-ia">Aqui,&nbsp;sim.</span></h2>
+    </div>
+
+    <div class="equacao" data-revela aria-label="X é igual a dados vezes comportamento">
+      <span class="equacao__x">X</span>
+      <span class="equacao__op">=</span>
+      <span class="equacao__termo" data-digita="dados">dados</span>
+      <span class="equacao__op">×</span>
+      <span class="equacao__termo" data-digita="comportamento">comportamento</span>
+    </div>
+    <p class="equacao__nota" data-revela>Se um dos dois for zero, o X é zero. &nbsp;·&nbsp; valor entregue = X × tempo de antecipação</p>
+
+    <div class="x__cards">
+      <article class="cartao-ia" data-revela style="--i:0" data-inclina>
+        <svg class="cartao-ia__ic" aria-hidden="true"><use href="#i-dados"/></svg>
+        <h3>Dados</h3>
+        <p>Cálculo, código e inteligência de mercado. É a parte que a IA&nbsp;multiplicou.</p>
+      </article>
+      <article class="cartao-ia" data-revela style="--i:1" data-inclina>
+        <svg class="cartao-ia__ic" aria-hidden="true"><use href="#i-pulso"/></svg>
+        <h3>Comportamento</h3>
+        <p>A vontade viva do consumidor, que parece imprevisível. É a parte que só o marqueteiro&nbsp;lê.</p>
+      </article>
+      <article class="cartao-ia" data-revela style="--i:2" data-inclina>
+        <svg class="cartao-ia__ic" aria-hidden="true"><use href="#i-relogio"/></svg>
+        <h3>Tempo</h3>
+        <p>Quem chega primeiro ocupa a posição, forma a audiência e define o&nbsp;preço.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · OS 3P -->
+<section class="secao branca fazemos" id="fazemos" aria-labelledby="fazemos-titulo">
+  <div class="cont">
+    <div class="cabeca">
+      <p class="eyebrow" data-revela>O que fazemos</p>
+      <h2 id="fazemos-titulo" data-revela style="--i:1">Os nossos&nbsp;3P.</h2>
+      <p class="lead" data-revela style="--i:2">Os 4P clássicos descrevem o produto. Os nossos três descrevem a caça pelo dinheiro que roda rápido. Cada um responde a um&nbsp;verbo.</p>
+    </div>
+
+    <div class="tresp">
+      <article class="p-card" data-revela style="--i:0" data-inclina>
+        <div class="p-card__ilus" aria-hidden="true">
+          <svg viewBox="0 0 240 150" class="ilus ilus--prever">
+            <g class="ilus__grade">
+              <path d="M20 130H220M20 95H220M20 60H220M20 25H220"/>
+            </g>
+            <path class="ilus__traco" pathLength="1" d="M24 120 C60 118 70 92 100 88 S140 70 160 52"/>
+            <path class="ilus__futuro" d="M160 52 C178 40 196 30 214 22"/>
+            <circle class="ilus__ponto" style="--d:.2s" cx="58" cy="114" r="4"/>
+            <circle class="ilus__ponto" style="--d:.45s" cx="100" cy="88" r="4"/>
+            <circle class="ilus__ponto" style="--d:.7s" cx="132" cy="72" r="4"/>
+            <circle class="ilus__ponto ilus__ponto--alvo" style="--d:1s" cx="214" cy="22" r="7"/>
+          </svg>
+        </div>
+        <p class="p-card__num">P1 · <b>Prever</b> → antecipar</p>
+        <h3>Onde o dinheiro vai parar?</h3>
+        <p>Leitura de mercado e dados com IA para achar a lebre e o touro certos, antes da&nbsp;concorrência.</p>
+      </article>
+
+      <article class="p-card" data-revela style="--i:1" data-inclina>
+        <div class="p-card__ilus" aria-hidden="true">
+          <svg viewBox="0 0 240 150" class="ilus ilus--posicionar">
+            <defs>
+              <linearGradient id="g-facho" x1="0" x2="1">
+                <stop offset="0" stop-color="#8E5CFF" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#2F6BFF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="ilus__alvo">
+              <circle cx="190" cy="75" r="34"/>
+              <circle cx="190" cy="75" r="21"/>
+              <circle cx="190" cy="75" r="8" class="ilus__miolo"/>
+            </g>
+            <polygon class="ilus__facho" points="44,75 200,40 200,110" fill="url(#g-facho)"/>
+            <circle cx="44" cy="75" r="9" class="ilus__fonte"/>
+          </svg>
+        </div>
+        <p class="p-card__num">P2 · <b>Posicionar</b> → angular</p>
+        <h3>De que ângulo brota o desejo?</h3>
+        <p>Marca, oferta, preço e vitrine. O ângulo em que o cliente parece maior que o&nbsp;medo.</p>
+      </article>
+
+      <article class="p-card" data-revela style="--i:2" data-inclina>
+        <div class="p-card__ilus" aria-hidden="true">
+          <svg viewBox="0 0 240 150" class="ilus ilus--persuadir">
+            <path class="ilus__funil" d="M50 18H190L136 78V118L104 132V78Z"/>
+            <circle class="ilus__gota" style="--d:0s;   --x:-34px" cx="120" cy="10" r="4"/>
+            <circle class="ilus__gota" style="--d:.5s;  --x:30px"  cx="120" cy="10" r="4"/>
+            <circle class="ilus__gota" style="--d:1s;   --x:-8px"  cx="120" cy="10" r="4"/>
+            <circle class="ilus__gota" style="--d:1.5s; --x:44px"  cx="120" cy="10" r="4"/>
+            <rect class="ilus__caixa" x="92" y="134" width="56" height="10" rx="5"/>
+          </svg>
+        </div>
+        <p class="p-card__num">P3 · <b>Persuadir</b> → encurralar</p>
+        <h3>Como o lead chega ao fundo da loja sem perceber?</h3>
+        <p>Funil, mídia e venda. A dúvida chega respondida e o tempo passa a jogar a&nbsp;favor.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ESTEIRA -->
+<div class="esteira" data-esteira aria-hidden="true">
+  <div class="esteira__trilho" data-trilho>
+    <span>Leitura de mercado</span><i></i><span>Posicionamento</span><i></i><span>Oferta e preço</span><i></i>
+    <span>Vitrine</span><i></i><span>Funil</span><i></i><span>Mídia</span><i></i><span>Campanhas com IA</span><i></i>
+    <span>Dados × comportamento</span><i></i>
+  </div>
+</div>
+
+<!-- 6 · ONDE CAÇAMOS -->
+<section class="secao escuro caca" aria-labelledby="caca-titulo">
+  <div class="secao__fundo" data-slot="fundoCaca" data-fundo></div>
+  <div class="secao__veu" aria-hidden="true"></div>
+  <div class="cont caca__in">
+    <div class="cabeca">
+      <p class="eyebrow" data-revela>Onde caçamos</p>
+      <h2 id="caca-titulo" data-revela style="--i:1">Dois alvos e um&nbsp;instrumento.</h2>
+      <p class="lead" data-revela style="--i:2">Há duas corridas abertas: os mercados emergentes promissores e os mercados resilientes que ainda têm brecha. Fora delas é hype ou&nbsp;blindagem.</p>
+    </div>
+    <div class="caca__cards">
+      <article class="vidro" data-revela style="--i:0">
+        <svg class="vidro__ic vidro__ic--ouro" aria-hidden="true"><use href="#i-lebre"/></svg>
+        <p class="vidro__tag">Alvo · emergentes</p>
+        <h3>A lebre de ouro</h3>
+        <p>Veloz e perfeitamente observável. A velocidade dela é freada pelo esforço no tempo e pelos obstáculos no&nbsp;espaço.</p>
+      </article>
+      <article class="vidro" data-revela style="--i:1">
+        <svg class="vidro__ic vidro__ic--bronze" aria-hidden="true"><use href="#i-touro"/></svg>
+        <p class="vidro__tag">Alvo · resilientes</p>
+        <h3>O touro com fenda</h3>
+        <p>O touro sem fenda não é alvo. O touro com fenda paga melhor que qualquer&nbsp;lebre.</p>
+      </article>
+      <article class="vidro" data-revela style="--i:2">
+        <svg class="vidro__ic vidro__ic--azul" aria-hidden="true"><use href="#i-farol"/></svg>
+        <p class="vidro__tag">Instrumento · IA</p>
+        <h3>O farol</h3>
+        <p>Luz e ângulo. O que pomos em destaque e de onde fazemos o cliente olhar, para a empresa parecer maior, sólida e&nbsp;presente.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · O QUE ENTREGAMOS -->
+<section class="secao claro entregas" id="entregas" aria-labelledby="entregas-titulo">
+  <div class="cont">
+    <div class="cabeca">
+      <p class="eyebrow" data-revela>O que entregamos</p>
+      <h2 id="entregas-titulo" data-revela style="--i:1">Decidimos o lugar e o jeito de falar. Tudo desce para a&nbsp;receita.</h2>
+    </div>
+
+    <div class="bento">
+      <article class="bento__item" data-revela style="--i:0" data-inclina>
+        <svg aria-hidden="true"><use href="#i-radar"/></svg>
+        <h3>Leitura de mercado</h3>
+        <p>Dados, concorrência e brechas reais. Onde vale entrar e onde não&nbsp;vale.</p>
+      </article>
+      <article class="bento__item" data-revela style="--i:1" data-inclina>
+        <svg aria-hidden="true"><use href="#i-alvo"/></svg>
+        <h3>Posicionamento e marca</h3>
+        <p>Uma frase que ocupa o que ninguém reclamou antes. Maior diante do consumidor, diferente diante do&nbsp;concorrente.</p>
+      </article>
+      <article class="bento__item" data-revela style="--i:2" data-inclina>
+        <svg aria-hidden="true"><use href="#i-etiqueta"/></svg>
+        <h3>Oferta e preço</h3>
+        <p>Quem deseja paga a escala inteira. Quem compara pede desconto. Construímos o&nbsp;desejo.</p>
+      </article>
+      <article class="bento__item" data-revela style="--i:3" data-inclina>
+        <svg aria-hidden="true"><use href="#i-vitrine"/></svg>
+        <h3>Vitrine</h3>
+        <p>Site, landing page e redes. Luz e sombra, centro e margem, perto e&nbsp;longe.</p>
+      </article>
+      <article class="bento__item bento__item--largo" data-revela style="--i:4" data-inclina>
+        <svg aria-hidden="true"><use href="#i-funil"/></svg>
+        <h3>Funil e mídia</h3>
+        <p>Do anúncio ao caixa: puxa e solta, distrai e conquista, até o fundo da&nbsp;loja.</p>
+      </article>
+      <article class="bento__item bento__item--ia" data-revela style="--i:5" data-inclina>
+        <svg aria-hidden="true"><use href="#i-ia"/></svg>
+        <h3>Campanhas prontas com IA</h3>
+        <p>Vendemos com serviço, produto e código. Mais rápido, mais preciso, antes dos&nbsp;outros.</p>
+      </article>
+    </div>
+
+    <div class="compara" data-revela>
+      <div class="compara__linha compara__cab">
+        <span></span><span>O empresário sozinho</span><span>Com a SOMAR</span>
+      </div>
+      <div class="compara__linha">
+        <span>O que move</span><span>A dor: testa com o próprio dinheiro</span><span>A necessidade: testa com dado, antes</span>
+      </div>
+      <div class="compara__linha">
+        <span>Antes de investir</span><span>Hesita e se convence</span><span>Escolhe quem, quando e onde</span>
+      </div>
+      <div class="compara__linha">
+        <span>Enquanto o tempo passa</span><span>O tempo corre contra</span><span>O funil já está rodando</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · COMO NASCEU -->
+<section class="secao preta origem" id="origem" aria-labelledby="origem-titulo">
+  <div class="cont">
+    <div class="origem__grade">
+      <div class="origem__texto">
+        <p class="eyebrow" data-revela>Como nasceu</p>
+        <h2 id="origem-titulo" data-revela style="--i:1">Somar é o verbo. O&nbsp;S é o&nbsp;símbolo.</h2>
+        <p class="lead" data-revela style="--i:2">
+          A SOMAR nasceu de uma tese: agências faturam primeiro quando o mercado hesita.
+          O empresário arrisca perder para descobrir. A agência ganha para descobrir onde&nbsp;arriscar.
+        </p>
+        <p data-revela style="--i:3">
+          Por isso andamos no sentido contrário da cadeia. Cada elo carrega um risco que não consegue
+          vender sozinho. Nós começamos pelo consumidor, sem estoque, fábrica ou tecnologia por
+          desenvolver.
+        </p>
+      </div>
+
+      <div class="origem__simbolo" data-revela style="--i:2" aria-hidden="true">
+        <svg viewBox="0 0 200 240" class="montagem">
+          <path class="montagem__a" d="M96 22 A58 58 0 0 0 96 138 Z"/>
+          <path class="montagem__b" d="M104 102 A58 58 0 0 1 104 218 Z"/>
+        </svg>
+        <div class="montagem__legenda">
+          <span><i class="ponto ponto--branco"></i>cálculo</span>
+          <span class="montagem__mais">+</span>
+          <span><i class="ponto ponto--roxo"></i>desejo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cadeia" data-revela>
+      <p class="cadeia__titulo">A ponte do macro ao micro</p>
+      <ol class="cadeia__elos">
+        <li><b>Pesquisador</b><span>tração incerta</span></li>
+        <li><b>Desenvolvedor</b><span>escala incerta</span></li>
+        <li><b>Produtor</b><span>folha e máquina</span></li>
+        <li><b>Comerciante</b><span>estoque parado</span></li>
+        <li class="cadeia__nos"><b>Consumidor</b><span>a SOMAR começa aqui</span></li>
+      </ol>
+      <div class="cadeia__seta" aria-hidden="true"><span>sentido SOMAR</span></div>
+    </div>
+
+    <div class="origem__fim">
+      <!-- carrossel dos sócios fundadores (passa sozinho; pausa com o mouse em cima) -->
+      <div class="carrossel" data-revela="mascara" aria-label="Sócios fundadores da SOMAR">
+        <div class="carrossel__trilho">
+          <figure class="carrossel__item"><img src="img/gabriel.jpg" alt="Gabriel de Souza Lima" width="800" height="1000" loading="lazy"><figcaption><small>Sócio fundador</small>Gabriel de Souza Lima</figcaption></figure>
+          <figure class="carrossel__item"><img src="img/matheus.jpg" alt="Matheus Muradas" width="800" height="1000" loading="lazy"><figcaption><small>Sócio fundador</small>Matheus Muradas</figcaption></figure>
+          <figure class="carrossel__item"><img src="img/danilo.jpg" alt="Danilo Cruz" width="800" height="1000" loading="lazy"><figcaption><small>Sócio fundador</small>Danilo Cruz</figcaption></figure>
+          <figure class="carrossel__item"><img src="img/luis.jpg" alt="Luis Armando" width="800" height="1000" loading="lazy"><figcaption><small>Sócio fundador</small>Luis Armando</figcaption></figure>
+          <!-- cópia para o laço sem emenda -->
+          <figure class="carrossel__item" aria-hidden="true"><img src="img/gabriel.jpg" alt="" width="800" height="1000" loading="lazy"><figcaption><small>Sócio fundador</small>Gabriel de Souza Lima</figcaption></figure>
+          <figure class="carrossel__item" aria-hidden="true"><img src="img/matheus.jpg" alt="" width="800" height="1000" loading="lazy"><figcaption><small>Sócio fundador</small>Matheus Muradas</figcaption></figure>
+          <figure class="carrossel__item" aria-hidden="true"><img src="img/danilo.jpg" alt="" width="800" height="1000" loading="lazy"><figcaption><small>Sócio fundador</small>Danilo Cruz</figcaption></figure>
+          <figure class="carrossel__item" aria-hidden="true"><img src="img/luis.jpg" alt="" width="800" height="1000" loading="lazy"><figcaption><small>Sócio fundador</small>Luis Armando</figcaption></figure>
+        </div>
+      </div>
+      <div class="origem__nome" data-revela>
+        <p>O nome diz o método. Duas metades que quase nunca andam juntas, cálculo e desejo, dados e comportamento, se somam e formam o S. Sozinhas são meias-luas. Juntas, são a&nbsp;SOMAR.</p>
+        <p class="origem__cidades">Rio de Janeiro · São Paulo · Curitiba</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · AXIOMAS -->
+<section class="secao claro axiomas" aria-labelledby="axiomas-titulo">
+  <div class="cont axiomas__grade">
+    <div class="axiomas__cab">
+      <p class="eyebrow" data-revela>Axiomas dos marketeiros</p>
+      <h2 id="axiomas-titulo" data-revela style="--i:1">Sete verdades que não precisam de&nbsp;prova.</h2>
+    </div>
+    <ol class="axiomas__lista">
+      <li data-revela style="--i:0"><span>1</span><p><b>Arriscar sim, antecipar sempre.</b> Demanda governa oferta.</p></li>
+      <li data-revela style="--i:1"><span>2</span><p><b>Persistência é a vida do empresário; astúcia é a nossa.</b> Sugestão vence oferta.</p></li>
+      <li data-revela style="--i:2"><span>3</span><p><b>O aleatório não é imprevisível.</b> Só precisa ser antecipado, angulado e encurralado.</p></li>
+      <li data-revela style="--i:3"><span>4</span><p><b>Marketing custa menos do que parece para quem precisa.</b> E muito mais do que se imagina para quem pergunta.</p></li>
+      <li data-revela style="--i:4"><span>5</span><p><b>Força é conseguir mais com menos,</b> e levar o dobro.</p></li>
+      <li data-revela style="--i:5"><span>6</span><p><b>Não existe não-cliente.</b> Ou é desqualificado, ou é cliente antigo, atual ou futuro.</p></li>
+      <li data-revela style="--i:6"><span>7</span><p><b>Estratégia é dever de todos e responsabilidade de cada um.</b> Ou vendemos ou paramos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 10 · CONTATO -->
+<section class="secao escuro contato" id="contato" aria-labelledby="contato-titulo">
+  <div class="contato__brilho" aria-hidden="true"></div>
+  <div class="cont">
+    <div class="cabeca centro">
+      <p class="eyebrow" data-revela>Contato</p>
+      <h2 id="contato-titulo" data-revela style="--i:1">Quem chega antes do mercado, sai mais cedo do&nbsp;<span class="texto-ia">trabalho.</span></h2>
+      <p class="lead" data-revela style="--i:2">Quatro sócios fundadores. Fale direto com quem faz, sem atendente e sem&nbsp;fila.</p>
+    </div>
+
+    <div class="socios">
+      <article class="socio" data-revela style="--i:0" data-socio="gabriel">
+        <figure class="slot socio__foto" data-slot="gabriel">
+          <span class="slot__iniciais" aria-hidden="true">GL</span>
+          <span class="slot__rotulo">Retrato · Gabriel</span>
+        </figure>
+        <div class="socio__info">
+          <p class="socio__cargo">Sócio fundador</p>
+          <h3 class="socio__nome">Gabriel de Souza Lima</h3>
+          <a class="btn btn--claro socio__btn" href="https://wa.me/55199989677605" data-whats="gabriel">
+            Chamar no WhatsApp
+            <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
+          </a>
+        </div>
+      </article>
+
+      <article class="socio" data-revela style="--i:1" data-socio="matheus">
+        <figure class="slot socio__foto" data-slot="matheus">
+          <span class="slot__iniciais" aria-hidden="true">MM</span>
+          <span class="slot__rotulo">Retrato · Matheus</span>
+        </figure>
+        <div class="socio__info">
+          <p class="socio__cargo">Sócio fundador</p>
+          <h3 class="socio__nome">Matheus Muradas</h3>
+          <a class="btn btn--claro socio__btn" href="https://wa.me/5521971499387" data-whats="matheus">
+            Chamar no WhatsApp
+            <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
+          </a>
+        </div>
+      </article>
+
+      <article class="socio" data-revela style="--i:2" data-socio="danilo">
+        <figure class="slot socio__foto" data-slot="danilo">
+          <span class="slot__iniciais" aria-hidden="true">DC</span>
+          <span class="slot__rotulo">Retrato · Danilo</span>
+        </figure>
+        <div class="socio__info">
+          <p class="socio__cargo">Sócio fundador</p>
+          <h3 class="socio__nome">Danilo Cruz</h3>
+          <a class="btn btn--claro socio__btn" href="#contato" data-whats="danilo">
+            Chamar no WhatsApp
+            <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
+          </a>
+        </div>
+      </article>
+
+      <article class="socio" data-revela style="--i:3" data-socio="luis">
+        <figure class="slot socio__foto" data-slot="luis">
+          <span class="slot__iniciais" aria-hidden="true">LA</span>
+          <span class="slot__rotulo">Retrato · Luis</span>
+        </figure>
+        <div class="socio__info">
+          <p class="socio__cargo">Sócio fundador</p>
+          <h3 class="socio__nome">Luis Armando</h3>
+          <a class="btn btn--claro socio__btn" href="#contato" data-whats="luis">
+            Chamar no WhatsApp
+            <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <form class="form" data-form data-revela novalidate>
+      <p class="form__titulo">Prefere deixar o contexto antes?</p>
+      <div class="form__campos">
+        <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required></label>
+        <label class="campo"><span>Empresa</span><input name="empresa" autocomplete="organization"></label>
+        <label class="campo"><span>WhatsApp</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="campo"><span>O que você quer resolver?</span>
+          <select name="interesse">
+            <option>Vender mais com o que já tenho</option>
+            <option>Lançar um produto ou serviço</option>
+            <option>Posicionar ou reposicionar a marca</option>
+            <option>Montar funil e mídia paga</option>
+            <option>Outro assunto</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn" type="submit">
+        Enviar e abrir o WhatsApp
+        <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
+      </button>
+      <p class="form__aviso" data-form-aviso role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="cont rodape__in">
+    <div class="logo-vertical" aria-label="SOMAR Agência de Marketing" role="img">
+      <svg class="simbolo simbolo--escuro" viewBox="0 0 60 88" width="44" height="64" aria-hidden="true"><use href="#i-s"/></svg>
+      <span class="logo-vertical__nome">SOMAR</span>
+      <span class="logo-vertical__sub">Agência de Marketing</span>
+    </div>
+    <p class="rodape__cidades">Rio de Janeiro · São Paulo · Curitiba</p>
+    <nav class="rodape__links" aria-label="Rodapé">
+      <a class="link" href="#tese">A tese</a>
+      <a class="link" href="#fazemos">O que fazemos</a>
+      <a class="link" href="#entregas">Entregas</a>
+      <a class="link" href="#contato">Contato</a>
+    </nav>
+    <p class="rodape__copy">© <span data-ano>2026</span> SOMAR Agência de Marketing</p>
+  </div>
+</footer>
+
+<a class="flutua" href="#contato" data-whats="geral" data-flutua aria-label="Falar com a SOMAR no WhatsApp">
+  <svg aria-hidden="true"><use href="#i-chat"/></svg>
+  <span>Fale conosco</span>
+</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-s" viewBox="22 6 60 88">
+    <path d="M50 10 A24 24 0 0 0 50 58 Z" style="fill: var(--s-a, #7B3FF2)"/>
+    <path d="M54 42 A24 24 0 0 1 54 90 Z" style="fill: var(--s-b, #0B1033)"/>
+  </symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5 5.3 15A8 8 0 1 1 9 19l-5 1.5z"/><path d="M9 10.5c.5 2 2 3.5 4.5 4.5"/></symbol>
+  <symbol id="i-lebre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 10.5C8.3 7.5 8 4.5 9 2.5c1.6 1.5 2.2 4.6 2 8"/><path d="M14.5 10.5c1.2-3 1.5-6 .5-8-1.6 1.5-2.2 4.6-2 8"/><circle cx="12" cy="15.5" r="5.5"/><circle cx="10" cy="15" r=".6" fill="currentColor"/><circle cx="14" cy="15" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-touro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4c.5 3.5 3 5.5 5.5 5.5h8c2.5 0 5-2 5.5-5.5"/><path d="M7.5 9.5v5a4.5 4.5 0 0 0 9 0v-5"/><path d="M12.5 10.5 11 13l1.5 2-1 2"/></symbol>
+  <symbol id="i-farol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 21.5 10.5 10h3l1 11.5"/><path d="M10 10V7h4v3"/><path d="M12 7V5.5"/><path d="M6 21.5h12"/><path d="M2 5.5l6 2.5M22 5.5 16 8M2 11l6-2.2M22 11l-6-2.2"/></symbol>
+  <symbol id="i-dados" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 17v-5M11 17V6M16 17v-8M21 17V3"/></symbol>
+  <symbol id="i-pulso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18.5 5.5"/><circle cx="16" cy="9" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-alvo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-etiqueta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-vitrine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/><path d="M6 12.5h6M6 15.5h4"/><rect x="14" y="12" width="4" height="4.5" rx=".5"/></symbol>
+  <symbol id="i-funil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 11.8 9 17 10.8 11.8 12.6 10 18 8.2 12.6 3 10.8 8.2 9z"/><path d="M18.5 15v5M16 17.5h5"/></symbol>
+</svg>
+
+</div>
+
+<!-- ===================== 4. COMPORTAMENTO ===================== -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CFG = window.SOMAR_CONFIG || {};
+  var raiz = document.querySelector(".somar");
+  if (!raiz) return;
+
+  var html = document.documentElement;
+  var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var temHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var $ = function (s, el) { return (el || raiz).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || raiz).querySelectorAll(s)); };
+
+  /* 1. RASTREAMENTO */
+  window.dataLayer = window.dataLayer || [];
+
+  if (CFG.metaPixelId && !window.fbq) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq("init", CFG.metaPixelId);
+    window.fbq("track", "PageView");
+  }
+  if (CFG.gtmId) {
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer',CFG.gtmId);
+  }
+  if (CFG.ga4Id && !window.gtag) {
+    var g = document.createElement("script");
+    g.async = true;
+    g.src = "https://www.googletagmanager.com/gtag/js?id=" + CFG.ga4Id;
+    document.head.appendChild(g);
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", CFG.ga4Id);
+  }
+
+  function rastrear(tipo, dados) {
+    dados = dados || {};
+    try {
+      if (window.fbq) window.fbq("track", tipo === "lead" ? "Lead" : "Contact", dados);
+      window.dataLayer.push(Object.assign({ event: "somar_" + tipo }, dados));
+      if (window.gtag && CFG.ga4Id) window.gtag("event", tipo === "lead" ? "generate_lead" : "contact", dados);
+    } catch (e) {}
+  }
+
+  /* 2. WHATSAPP */
+  var socios = CFG.socios || [];
+  var comWhats = socios.filter(function (s) { return String(s.numero || "").replace(/\D/g, "").length >= 12; });
+  function socioPorId(id) {
+    for (var i = 0; i < socios.length; i++) if (socios[i].id === id) return socios[i];
+    return null;
+  }
+  var geral = (function () {
+    if (!comWhats.length) return null;
+    if (CFG.botoesGerais && CFG.botoesGerais !== "alternar") {
+      var f = socioPorId(CFG.botoesGerais);
+      return (f && comWhats.indexOf(f) > -1) ? f : comWhats[0];
+    }
+    var guardado;
+    try { guardado = sessionStorage.getItem("somar_socio"); } catch (e) {}
+    var s = socioPorId(guardado);
+    if (!s || comWhats.indexOf(s) < 0) s = comWhats[Math.floor(Math.random() * comWhats.length)];
+    try { sessionStorage.setItem("somar_socio", s.id); } catch (e) {}
+    return s;
+  })();
+
+  function linkWhats(socio, texto) {
+    if (!socio) return "#contato";
+    return "https://wa.me/" + String(socio.numero).replace(/\D/g, "") +
+      "?text=" + encodeURIComponent(texto || socio.mensagem || "");
+  }
+
+  $$("[data-whats]").forEach(function (a) {
+    var alvo = a.getAttribute("data-whats");
+    var socio = alvo === "geral" ? geral : socioPorId(alvo);
+    if (alvo !== "geral" && (!socio || comWhats.indexOf(socio) < 0)) {
+      if (a.classList.contains("socio__btn")) a.remove();   // sócio sem número: card sem botão
+      return;
+    }
+    if (!socio) return;
+    a.href = linkWhats(socio);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.addEventListener("click", function () {
+      rastrear("whatsapp", { socio: socio.id, origem: alvo });
+    });
+  });
+
+  $$("[data-socio]").forEach(function (card) {
+    var s = socioPorId(card.getAttribute("data-socio"));
+    if (!s) return;
+    var n = $(".socio__nome", card), c = $(".socio__cargo", card);
+    if (n && s.nome) n.textContent = s.nome;
+    if (c && s.cargo) c.textContent = s.cargo;
+  });
+
+  /* 3. IMAGENS */
+  var imagens = CFG.imagens || {};
+  $$("[data-slot]").forEach(function (slot) {
+    var url = imagens[slot.getAttribute("data-slot")];
+    if (!url) return;
+    var img = new Image();
+    img.decoding = "async";
+    img.loading = "lazy";
+    img.width = 1600; img.height = 1200;
+    img.alt = (slot.querySelector(".slot__rotulo") || {}).textContent || "";
+    img.src = url;
+    img.addEventListener("error", function () {
+      img.remove();
+      slot.classList.remove("tem-foto");
+      if (slot.hasAttribute("data-fundo")) slot.parentNode.classList.remove("tem-foto");
+    });
+    slot.appendChild(img);
+    slot.classList.add("tem-foto");
+    if (slot.hasAttribute("data-fundo")) {
+      img.alt = "";
+      slot.parentNode.classList.add("tem-foto");
+    }
+  });
+
+  /* 4. FORMULÁRIO */
+  var form = $("[data-form]");
+  if (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var aviso = $("[data-form-aviso]", form);
+      var d = {
+        nome: form.nome.value.trim(),
+        empresa: form.empresa.value.trim(),
+        telefone: form.telefone.value.trim(),
+        interesse: form.interesse.value
+      };
+      var falta = null;
+      [["nome", d.nome.length > 1], ["telefone", d.telefone.replace(/\D/g, "").length >= 10]].forEach(function (p) {
+        form[p[0]].setAttribute("aria-invalid", p[1] ? "false" : "true");
+        if (!p[1] && !falta) falta = form[p[0]];
+      });
+      if (falta) { aviso.textContent = "Preencha seu nome e um WhatsApp com DDD."; falta.focus(); return; }
+      if (!geral) { aviso.textContent = "WhatsApp indisponível no momento."; return; }
+
+      var texto = "Olá, " + geral.nome.split(" ")[0] + "! Sou " + d.nome +
+        (d.empresa ? ", da " + d.empresa : "") + ". Quero: " + d.interesse +
+        ". Meu WhatsApp: " + d.telefone + ". (enviado pelo site da SOMAR)";
+
+      window.open(linkWhats(geral, texto), "_blank", "noopener");
+      rastrear("lead", { socio: geral.id, interesse: d.interesse });
+
+      if (CFG.webhookUrl) {
+        try {
+          fetch(CFG.webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=UTF-8" },
+            body: JSON.stringify(Object.assign({ origem: location.href, socio: geral.id, data: new Date().toISOString() }, d))
+          });
+        } catch (e) {}
+      }
+      aviso.textContent = "Pronto! Abrimos o WhatsApp com a sua mensagem.";
+      form.reset();
+    });
+  }
+
+  var ano = $("[data-ano]");
+  if (ano) ano.textContent = new Date().getFullYear();
+
+  /* A PARTIR DAQUI: SÓ MOVIMENTO */
+  var flutua = $("[data-flutua]");
+  if (reduzido) { if (flutua) flutua.classList.add("ativa"); return; }
+
+  html.classList.add("anim-pronta");
+
+  function quebrarPalavras(el, destaques) {
+    var n = 0;
+    (function andar(no) {
+      Array.prototype.slice.call(no.childNodes).forEach(function (filho) {
+        if (filho.nodeType === 3) {
+          var partes = filho.textContent.split(/(\s+)/);
+          var frag = document.createDocumentFragment();
+          partes.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var s = document.createElement("span");
+            s.className = "palavra";
+            if (destaques && destaques.test(p)) s.className += " destaque";
+            s.style.setProperty("--w", n++);
+            s.textContent = p;
+            frag.appendChild(s);
+          });
+          filho.parentNode.replaceChild(frag, filho);
+        } else if (filho.nodeType === 1 && filho.tagName !== "BR") {
+          andar(filho);
+        }
+      });
+    })(el);
+    return $$(".palavra", el);
+  }
+
+  var hero = document.querySelector(".hero");
+  var titulo = $("[data-palavras]");
+  if (titulo) quebrarPalavras(titulo);
+  $$(".hero__titulo .texto-ia .palavra").forEach(function (p) { p.classList.add("texto-ia"); });
+  setTimeout(function () { hero && hero.classList.add("montado"); }, 120);
+
+  var manifesto = $("[data-acende]");
+  var palavrasManif = manifesto ? quebrarPalavras(manifesto, /^(antecipar|primeiro\.?|vender\.?)$/i) : [];
+
+  var revelaveis = $$("[data-revela], .p-card, .origem__simbolo, .cadeia");
+  var io = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); aoRevelar(e.target); }
+    });
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+  revelaveis.forEach(function (el) { io.observe(el); });
+
+  function varrer() {
+    var limite = innerHeight * 0.95;
+    for (var i = revelaveis.length - 1; i >= 0; i--) {
+      var el = revelaveis[i];
+      if (el.classList.contains("visivel")) { revelaveis.splice(i, 1); continue; }
+      if (el.getBoundingClientRect().top < limite) { el.classList.add("visivel"); io.unobserve(el); aoRevelar(el); revelaveis.splice(i, 1); }
+    }
+  }
+
+  var termos = $$("[data-digita]");
+  termos.forEach(function (t) { t.textContent = ""; t.style.minWidth = "1ch"; });
+  function aoRevelar(el) {
+    if (!el.classList.contains("equacao")) return;
+    var i = 0;
+    (function proximo() {
+      var t = termos[i++]; if (!t) return;
+      var alvo = t.getAttribute("data-digita"), k = 0;
+      t.classList.add("digitando");
+      (function letra() {
+        t.textContent = alvo.slice(0, ++k);
+        if (k < alvo.length) setTimeout(letra, 55 + Math.random() * 50);
+        else { t.classList.remove("digitando"); setTimeout(proximo, 250); }
+      })();
+    })();
+  }
+
+  if (temHover) {
+    $$("[data-inclina]").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(900px) rotateX(" + (-y * 6) + "deg) rotateY(" + (x * 8) + "deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  if (temHover) {
+    $$(".hero .btn, .contato .socio__btn").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.15) + "px," + ((e.clientY - r.top - r.height / 2) * 0.25) + "px)";
+      });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
+
+  var esteiras = $$("[data-esteira]").map(function (el) {
+    var trilho = $("[data-trilho]", el);
+    trilho.innerHTML += trilho.innerHTML;
+    var est = { el: el, trilho: trilho, desloc: 0, largura: 0, vel: 0, cruzeiro: -0.6, segurando: false, ultX: 0, ultT: 0 };
+    el.addEventListener("pointerdown", function (e) {
+      est.segurando = true; est.ultX = e.clientX; est.ultT = performance.now(); est.vel = 0;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!est.segurando) return;
+      var agora = performance.now(), dx = e.clientX - est.ultX;
+      est.desloc += dx;
+      est.vel = dx / Math.max(1, agora - est.ultT) * 16;
+      est.ultX = e.clientX; est.ultT = agora;
+    });
+    function soltar() { est.segurando = false; }
+    el.addEventListener("pointerup", soltar);
+    el.addEventListener("pointercancel", soltar);
+    return est;
+  });
+
+  var tela = $("[data-rede]");
+  var rede = null;
+  if (tela && tela.getContext) {
+    rede = { ctx: tela.getContext("2d"), pts: [], w: 0, h: 0, dpr: 1, visivel: true, mx: -9999, my: -9999 };
+    new IntersectionObserver(function (e) { rede.visivel = e[0].isIntersecting; }).observe(tela);
+    if (temHover) {
+      hero.addEventListener("pointermove", function (e) {
+        var r = tela.getBoundingClientRect(); rede.mx = e.clientX - r.left; rede.my = e.clientY - r.top;
+      });
+      hero.addEventListener("pointerleave", function () { rede.mx = rede.my = -9999; });
+    }
+  }
+  function montarRede() {
+    if (!rede) return;
+    var r = tela.getBoundingClientRect();
+    rede.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    rede.w = r.width; rede.h = r.height;
+    tela.width = r.width * rede.dpr; tela.height = r.height * rede.dpr;
+    rede.ctx.setTransform(rede.dpr, 0, 0, rede.dpr, 0, 0);
+    var qtd = Math.round(Math.min(110, r.width * r.height / 14000));
+    while (rede.pts.length < qtd) rede.pts.push({ x: Math.random() * r.width, y: Math.random() * r.height, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .6, c: Math.random() < .3 ? 1 : 0 });
+    rede.pts.length = qtd;
+  }
+  function desenharRede() {
+    var c = rede.ctx, p = rede.pts, w = rede.w, h = rede.h, D = 130;
+    c.clearRect(0, 0, w, h);
+    for (var i = 0; i < p.length; i++) {
+      var a = p[i];
+      var dxm = rede.mx - a.x, dym = rede.my - a.y, dm = dxm * dxm + dym * dym;
+      if (dm < 40000) { a.vx += dxm * 0.00002; a.vy += dym * 0.00002; }
+      a.vx *= 0.995; a.vy *= 0.995;
+      if (Math.abs(a.vx) < .05) a.vx += (Math.random() - .5) * .02;
+      if (Math.abs(a.vy) < .05) a.vy += (Math.random() - .5) * .02;
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < 0) a.x += w; if (a.x > w) a.x -= w; if (a.y < 0) a.y += h; if (a.y > h) a.y -= h;
+      for (var j = i + 1; j < p.length; j++) {
+        var b = p[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+        if (d < D * D) {
+          c.strokeStyle = "rgba(142,92,255," + (0.22 * (1 - Math.sqrt(d) / D)) + ")";
+          c.lineWidth = 1; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+        }
+      }
+      c.fillStyle = a.c ? "rgba(127,182,255,.9)" : "rgba(255,255,255,.7)";
+      c.beginPath(); c.arc(a.x, a.y, a.r, 0, 6.283); c.fill();
+    }
+  }
+
+  var med = { largura: -1, manifTopo: 0, manifAlt: 0, heroAlt: 0, cacaTopo: 0, cacaAlt: 0 };
+  var fundoImg = null, cacaSec = $(".caca");
+  function topoAbs(el) { var t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; }
+  function medir(forcar) {
+    if (!forcar && innerWidth === med.largura) return;
+    med.largura = innerWidth;
+    if (manifesto) { med.manifTopo = topoAbs(manifesto); med.manifAlt = manifesto.offsetHeight; }
+    med.heroAlt = hero ? hero.offsetHeight : 0;
+    if (cacaSec) { med.cacaTopo = topoAbs(cacaSec); med.cacaAlt = cacaSec.offsetHeight; }
+    fundoImg = cacaSec ? cacaSec.querySelector(".secao__fundo img") : null;
+    esteiras.forEach(function (e) {
+      var nova = e.trilho.scrollWidth / 2;
+      if (e.largura) e.desloc = e.desloc % nova;
+      e.largura = nova;
+    });
+    montarRede();
+  }
+  medir(true);
+  window.addEventListener("resize", function () { medir(false); });
+  window.addEventListener("load", function () { medir(true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { medir(true); });
+
+  var lenis = null;
+  if (CFG.rolagemSuave !== false && window.Lenis) {
+    try { lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true }); } catch (e) { lenis = null; }
+  }
+  var navAlt = 68;
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = a.getAttribute("href");
+      if (id.length < 2) return;
+      var alvo = document.querySelector(id);
+      if (!alvo) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(alvo, { offset: id === "#topo" ? 0 : -navAlt + 1 });
+      else window.scrollTo({ top: topoAbs(alvo) - (id === "#topo" ? 0 : navAlt - 1), behavior: "smooth" });
+    });
+  });
+
+  var nav = $("[data-nav]");
+  var ultimoY = 0, quadroN = 0;
+  function quadro(t) {
+    if (lenis) lenis.raf(t);
+    var y = window.scrollY || window.pageYOffset;
+    var vh = innerHeight;
+
+    if (nav) {
+      if (y > ultimoY + 4 && y > 200) nav.classList.add("escondida");
+      else if (y < ultimoY - 4 || y < 200) nav.classList.remove("escondida");
+    }
+    if (flutua) flutua.classList.toggle("ativa", y > med.heroAlt * 0.8);
+    ultimoY = y;
+
+    if (palavrasManif.length) {
+      var p = (y + vh * 0.85 - med.manifTopo) / (med.manifAlt * 0.75 + vh * 0.25);
+      var acesas = Math.round(Math.max(0, Math.min(1, p)) * palavrasManif.length);
+      for (var i = 0; i < palavrasManif.length; i++) palavrasManif[i].classList.toggle("acesa", i < acesas);
+    }
+
+    if (fundoImg) {
+      var prog = (y + vh - med.cacaTopo) / (med.cacaAlt + vh);
+      if (prog > -0.1 && prog < 1.1) fundoImg.style.transform = "translate3d(0," + (-prog * 9) + "%,0)";
+    }
+
+    for (var k = 0; k < esteiras.length; k++) {
+      var e = esteiras[k];
+      if (!e.segurando) { e.desloc += e.cruzeiro + e.vel; e.vel *= 0.95; }
+      if (e.largura) { while (e.desloc <= -e.largura) e.desloc += e.largura; while (e.desloc > 0) e.desloc -= e.largura; }
+      e.trilho.style.transform = "translate3d(" + e.desloc + "px,0,0)";
+    }
+
+    if (rede && rede.visivel) desenharRede();
+
+    if (++quadroN % 10 === 0 && revelaveis.length) varrer();
+
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+})();
+</script>
+
+</body>
+</html>
