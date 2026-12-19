@@ -29,7 +29,7 @@ window.SOMAR_CONFIG = {
 
   /* ---------------- 1. SÓCIOS ----------------
      numero: só dígitos, com 55 + DDD. Ex.: 5521971499387
-     Sem número = o card aparece sem o botão de WhatsApp.          */
+     Sem número = o botão do card leva ao WhatsApp geral (Gabriel/Matheus). */
   socios: [
     {
       id: "gabriel",
@@ -525,7 +525,7 @@ body:has(> .somar) { margin: 0; background: #0B1033; }
 .stories {
   display: flex;
   justify-content: center;
-  gap: clamp(14px, 2.6vw, 30px);
+  gap: clamp(6px, 1vw, 12px);
 }
 .story {
   display: grid;
@@ -619,7 +619,7 @@ body:has(> .somar) { margin: 0; background: #0B1033; }
   }
   .hero__in { align-items: flex-start; text-align: left; gap: var(--e-4); }
   .hero__simbolo { display: none; }
-  .stories { justify-content: flex-start; gap: 12px; }
+  .stories { justify-content: flex-start; gap: 6px; }
   .story__anel { width: 62px; }
   .hero__botoes { justify-content: flex-start; margin-top: auto; width: 100%; }
   .hero__botoes .btn { flex: 1 1 100%; justify-content: space-between; }
@@ -1276,10 +1276,10 @@ body.admin-bar .somar .nav { top: 32px; }
 
     <!-- sócios em círculos estilo stories -->
     <ul class="stories" aria-label="Sócios fundadores">
-      <li><a class="story" href="#contato" style="--i:0"><span class="story__anel"><img src="img/gabriel-perfil.jpg" alt="Gabriel de Souza Lima" width="240" height="240"></span>Gabriel</a></li>
-      <li><a class="story" href="#contato" style="--i:1"><span class="story__anel"><img src="img/matheus-perfil.jpg" alt="Matheus Muradas" width="240" height="240"></span>Matheus</a></li>
-      <li><a class="story" href="#contato" style="--i:2"><span class="story__anel"><img src="img/danilo-perfil.jpg" alt="Danilo Cruz" width="240" height="240"></span>Danilo</a></li>
-      <li><a class="story" href="#contato" style="--i:3"><span class="story__anel"><img src="img/luis-perfil.jpg" alt="Luis Armando" width="240" height="240"></span>Luis</a></li>
+      <li><a class="story" href="#contato" style="--i:0"><span class="story__anel"><img src="img/gabriel-perfil.jpg" alt="Gabriel de Souza Lima" width="240" height="240"></span></a></li>
+      <li><a class="story" href="#contato" style="--i:1"><span class="story__anel"><img src="img/matheus-perfil.jpg" alt="Matheus Muradas" width="240" height="240"></span></a></li>
+      <li><a class="story" href="#contato" style="--i:2"><span class="story__anel"><img src="img/danilo-perfil.jpg" alt="Danilo Cruz" width="240" height="240"></span></a></li>
+      <li><a class="story" href="#contato" style="--i:3"><span class="story__anel"><img src="img/luis-perfil.jpg" alt="Luis Armando" width="240" height="240"></span></a></li>
     </ul>
 
     <p class="eyebrow">Agência de marketing movida a IA</p>
@@ -1876,8 +1876,7 @@ body.admin-bar .somar .nav { top: 32px; }
     var alvo = a.getAttribute("data-whats");
     var socio = alvo === "geral" ? geral : socioPorId(alvo);
     if (alvo !== "geral" && (!socio || comWhats.indexOf(socio) < 0)) {
-      if (a.classList.contains("socio__btn")) a.remove();   // sócio sem número: card sem botão
-      return;
+      socio = geral;   // sócio ainda sem número: o botão leva ao WhatsApp geral da SOMAR
     }
     if (!socio) return;
     a.href = linkWhats(socio);
