@@ -80,7 +80,7 @@ window.SOMAR_CONFIG = {
   /* ---------------- 4. IMAGENS ----------------
      Caminho ou URL da imagem. Vazio = espaço reservado.             */
   imagens: {
-    tese:      "",                 // seção "A tese" (1600×1200)
+    tese:      "img/escritorio.jpg",  // seção "A tese" (1200×1500)
     fundoCaca: "",                 // fundo da seção "Onde caçamos" (2400×1400)
     gabriel:   "img/gabriel.jpg",  // retratos (800×1000)
     matheus:   "img/matheus.jpg",
@@ -420,6 +420,7 @@ body:has(> .somar) { margin: 0; background: #0B1033; }
 }
 .anim-pronta [data-revela].visivel { opacity: 1; transform: none; }
 .anim-pronta [data-revela="mascara"].visivel { clip-path: inset(0 0 0 0 round var(--raio-3)); }
+.anim-pronta .carrossel[data-revela="mascara"].visivel { clip-path: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .somar *, .somar *::before, .somar *::after {
@@ -1030,26 +1031,12 @@ body:has(> .somar) { margin: 0; background: #0B1033; }
 .carrossel {
   position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: var(--raio-3);
   overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 85% 10%, rgba(123,63,242,.25), transparent 60%),
-    var(--marinho-2);
-  border: 1px solid var(--linha-escura);
 }
-.carrossel::before, .carrossel::after {
-  content: "";
-  position: absolute; top: 0; bottom: 0; z-index: 2;
-  width: 12%;
-  pointer-events: none;
-}
-.carrossel::before { left: 0; background: linear-gradient(90deg, var(--marinho-2), transparent); }
-.carrossel::after { right: 0; background: linear-gradient(-90deg, var(--marinho-2), transparent); }
 .carrossel__trilho {
   display: flex;
   height: 100%;
   width: max-content;
-  padding: var(--e-4) 0;
   animation: rolar 30s linear infinite;
 }
 .carrossel:hover .carrossel__trilho { animation-play-state: paused; }
@@ -1132,7 +1119,7 @@ body:has(> .somar) { margin: 0; background: #0B1033; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--e-4);
-  max-width: 980px;
+  max-width: 1120px;
   margin-inline: auto;
 }
 .socio {
@@ -1146,7 +1133,7 @@ body:has(> .somar) { margin: 0; background: #0B1033; }
   transition: transform var(--t-medio) var(--curva), border-color var(--t-medio);
 }
 .socio:hover { transform: translateY(-6px); border-color: rgba(183,156,255,.45); }
-.socio__foto { border-radius: 0; aspect-ratio: 4 / 5; }
+.socio__foto { border-radius: 0; aspect-ratio: auto; min-height: 100%; }
 .slot__iniciais {
   position: absolute; inset: 0;
   display: grid; place-items: center;
@@ -1154,14 +1141,25 @@ body:has(> .somar) { margin: 0; background: #0B1033; }
   color: rgba(255,255,255,.18);
 }
 .slot.tem-foto .slot__iniciais { display: none; }
-.socio__info { display: grid; align-content: end; gap: var(--e-3); padding: var(--e-5); }
+.socio__info { display: grid; align-content: center; gap: var(--e-3); padding: var(--e-5); }
 .socio__cargo { font-family: var(--fonte-mono); font-size: var(--t-micro); letter-spacing: .14em; text-transform: uppercase; color: var(--roxo-claro); }
 .socio__nome { font-size: var(--t-h3); }
-.socio__btn { margin-top: var(--e-3); justify-content: space-between; }
+.socio__btn { margin-top: var(--e-2); justify-content: space-between; }
+.socio__bio { font-size: var(--t-pequeno); line-height: 1.55; color: var(--tinta-inv-2); }
+.socio__pontos { display: flex; flex-wrap: wrap; gap: 6px; }
+.socio__pontos li {
+  padding: 4px 10px;
+  border-radius: var(--raio-pilula);
+  border: 1px solid rgba(183,156,255,.3);
+  background: rgba(123,63,242,.12);
+  font-size: .75rem;
+  font-weight: var(--peso-semi);
+  color: var(--tinta-inv);
+}
 @media (max-width: 860px) {
   .socios { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 420px) {
+@media (max-width: 560px) {
   .socio { grid-template-columns: minmax(0, 1fr); }
   .socio__foto { aspect-ratio: 16 / 11; }
 }
@@ -1347,7 +1345,7 @@ body.admin-bar .somar .nav { top: 32px; }
       </blockquote>
     </div>
     <figure class="slot tese__foto" data-slot="tese" data-revela="mascara">
-      <span class="slot__rotulo">Imagem · equipe ou ambiente de trabalho</span>
+      <span class="slot__rotulo">Ambiente de trabalho da SOMAR</span>
     </figure>
   </div>
 </section>
@@ -1665,6 +1663,8 @@ body.admin-bar .somar .nav { top: 32px; }
         <div class="socio__info">
           <p class="socio__cargo">Sócio fundador</p>
           <h3 class="socio__nome">Gabriel de Souza Lima</h3>
+          <p class="socio__bio">Designer e web designer, há mais de 5 anos no digital. Fundador da Agência G.Design, participou de projetos com nomes como Pablo Marçal, Ítalo Marsili, Allan Barros, Rodrigo Faro e Cauã Reymond.</p>
+          <ul class="socio__pontos" aria-label="Destaques"><li>Design e web design</li><li>+5 anos no digital</li><li>Fundador da G.Design</li></ul>
           <a class="btn btn--claro socio__btn" href="https://wa.me/55199989677605" data-whats="gabriel">
             Chamar no WhatsApp
             <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
@@ -1680,6 +1680,8 @@ body.admin-bar .somar .nav { top: 32px; }
         <div class="socio__info">
           <p class="socio__cargo">Sócio fundador</p>
           <h3 class="socio__nome">Matheus Muradas</h3>
+          <p class="socio__bio">Executivo de Marketing, Growth e Performance. Foi Head de Marketing e Performance no Grupo Dreamers, liderou a performance do Aceleraí e das Drogarias POP e estruturou produtos educacionais na FMA ao lado de nomes como Philip Kotler e Ítalo Marsili.</p>
+          <ul class="socio__pontos" aria-label="Destaques"><li>Growth e performance</li><li>Operação de IA para +12 mil usuários</li><li>Aquisição e funis</li></ul>
           <a class="btn btn--claro socio__btn" href="https://wa.me/5521971499387" data-whats="matheus">
             Chamar no WhatsApp
             <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
@@ -1695,6 +1697,8 @@ body.admin-bar .somar .nav { top: 32px; }
         <div class="socio__info">
           <p class="socio__cargo">Sócio fundador</p>
           <h3 class="socio__nome">Danilo Cruz</h3>
+          <p class="socio__bio">Especialista em mídia paga, atende uma agência dos EUA e dezenas de contas ao mesmo tempo, de saúde e direito a B2B e automotivo. Usa IA para analisar chamadas, qualificar leads e otimizar lances para receita real, sempre testando criativos, textos e landing pages.</p>
+          <ul class="socio__pontos" aria-label="Destaques"><li>+US$ 2 mi/ano em anúncios</li><li>Google, Microsoft e Meta Ads</li><li>IA na qualificação de leads</li></ul>
           <a class="btn btn--claro socio__btn" href="#contato" data-whats="danilo">
             Chamar no WhatsApp
             <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
@@ -1710,6 +1714,8 @@ body.admin-bar .somar .nav { top: 32px; }
         <div class="socio__info">
           <p class="socio__cargo">Sócio fundador</p>
           <h3 class="socio__nome">Luis Armando</h3>
+          <p class="socio__bio">Publicitário pela ESPM, com MBA em Digital Business pela USP/Esalq. Head de Operações e Negócios na SGC 360 e consultor de Marketing na Trec Energia, com quase 9 anos em papéis estratégicos, incluindo a construção comercial, de marketing e CRM do Aceleraí.</p>
+          <ul class="socio__pontos" aria-label="Destaques"><li>ESPM + MBA USP/Esalq</li><li>Quase 9 anos de mercado</li><li>Estratégia, CRM e negócios</li></ul>
           <a class="btn btn--claro socio__btn" href="#contato" data-whats="luis">
             Chamar no WhatsApp
             <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
