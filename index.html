@@ -71,13 +71,19 @@ window.SOMAR_CONFIG = {
 
   /* ---------------- 2. RASTREAMENTO ---------------- */
   metaPixelId: "",        // ex.: "123456789012345"
-  gtmId: "",              // ex.: "GTM-XXXXXXX"
+  gtmId: "GTM-W34C25LN",  // já carrega o Google Analytics (G-BBC5CSN6MX)
   ga4Id: "",              // ex.: "G-XXXXXXXXXX"  (se usar GTM, deixe vazio)
+
+  /* A medição só liga depois que a pessoa aceita os cookies no aviso. */
 
   /* ---------------- 3. FORMULÁRIO ----------------
      O formulário sempre abre o WhatsApp com a mensagem pronta.
      Webhook opcional (Make, Zapier, n8n…): recebe JSON via POST.    */
   webhookUrl: "",
+
+  /* Aviso de lead por e-mail para a equipe. Os e-mails ficam no lead-config.php,
+     na hospedagem. Deixe "" para desligar. */
+  leadEmailUrl: "/lead.php",
 
   /* ---------------- 4. IMAGENS ----------------
      Caminho ou URL da imagem. Vazio = espaço reservado.             */
@@ -1188,8 +1194,9 @@ body:has(> .somar) { margin: 0; background: #0B1033; }
 }
 .form__titulo { font-weight: var(--peso-forte); font-size: var(--t-grande); }
 .form__campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4); }
-.campo { display: grid; gap: var(--e-2); font-size: var(--t-pequeno); color: var(--tinta-inv-2); }
+.campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-2); font-size: var(--t-pequeno); color: var(--tinta-inv-2); }
 .campo input, .campo select {
+  width: 100%; min-width: 0; text-overflow: ellipsis;
   min-height: 52px;
   padding: 0 var(--e-4);
   border-radius: var(--raio-2);
@@ -1222,7 +1229,48 @@ body:has(> .somar) { margin: 0; background: #0B1033; }
 .logo-vertical__nome { font-weight: var(--peso-display); font-size: 2.4rem; line-height: .9; letter-spacing: var(--track-logo); padding-left: var(--track-logo); }
 .logo-vertical__sub { font-size: .7rem; font-weight: var(--peso-semi); letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; color: var(--roxo-claro); }
 .rodape__cidades, .rodape__copy { font-size: var(--t-pequeno); color: var(--tinta-inv-2); }
-.rodape__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-5); font-size: var(--t-pequeno); }
+.rodape__links { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: var(--e-5); font-size: var(--t-pequeno); }
+
+.rodape__links button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+/* AVISO DE COOKIES */
+.cookies {
+  position: fixed;
+  left: var(--e-5); bottom: var(--e-5);
+  z-index: 70;
+  width: min(430px, calc(100vw - 2 * var(--e-5)));
+  display: grid; gap: var(--e-4);
+  padding: var(--e-5);
+  border-radius: var(--raio-2);
+  border: 1px solid rgba(183,156,255,.3);
+  background: var(--marinho-2);
+  color: var(--tinta-inv-2);
+  font-size: var(--t-pequeno);
+  line-height: 1.5;
+  box-shadow: 0 20px 60px rgba(8,8,13,.5);
+}
+.cookies[hidden] { display: none; }
+.cookies a, .form__legal a { color: var(--tinta-inv); text-decoration: underline; text-underline-offset: 3px; }
+.cookies__acoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); }
+.cookies__acoes button {
+  min-height: 46px;
+  border-radius: var(--raio-pilula);
+  border: 1px solid rgba(183,156,255,.5);
+  background: transparent;
+  color: var(--branco);
+  font: inherit; font-weight: var(--peso-semi);
+  cursor: pointer;
+}
+.cookies__acoes button:hover { background: rgba(123,63,242,.25); }
+.cookies__acoes .aceita { background: var(--roxo); border-color: var(--roxo); }
+.cookies__acoes .aceita:hover { background: var(--roxo-brilho); }
+.cookies button:focus-visible, .rodape__links button:focus-visible { outline: 2px solid var(--roxo-claro); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .cookies { left: var(--e-3); bottom: var(--e-3); width: calc(100vw - 2 * var(--e-3)); padding: var(--e-4); }
+  .com-cookies .flutua { visibility: hidden; }
+}
+.form__legal { font-size: var(--t-pequeno); color: var(--tinta-inv-2); }
+.form__isca { position: absolute; left: -9999px; }
 
 /* BOTÃO FLUTUANTE */
 .flutua {
@@ -1740,6 +1788,8 @@ body.admin-bar .somar .nav { top: 32px; }
         Enviar e abrir o WhatsApp
         <span class="btn__circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
       </button>
+      <p class="form__legal">Usamos seus dados só para responder ao seu contato. Veja a <a href="https://somarmarketing.com/privacidade.html">política de privacidade</a>.</p>
+      <div class="form__isca" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Deixe em branco"></div>
       <p class="form__aviso" data-form-aviso role="status"></p>
     </form>
   </div>
@@ -1760,10 +1810,20 @@ body.admin-bar .somar .nav { top: 32px; }
       <a class="link" href="#fazemos">O que fazemos</a>
       <a class="link" href="#entregas">Entregas</a>
       <a class="link" href="#contato">Contato</a>
+      <a class="link" href="https://somarmarketing.com/privacidade.html">Política de privacidade</a>
+      <button class="link" type="button" data-cookies-abrir>Cookies</button>
     </nav>
     <p class="rodape__copy">© <span data-ano>2026</span> SOMAR Agência de Marketing</p>
   </div>
 </footer>
+
+<div class="cookies" data-cookies role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies para medir as visitas e melhorar nossos anúncios. Você pode aceitar ou recusar. <a href="https://somarmarketing.com/privacidade.html">Política de privacidade</a></p>
+  <div class="cookies__acoes">
+    <button type="button" data-cookies-resposta="denied">Recusar</button>
+    <button type="button" class="aceita" data-cookies-resposta="granted">Aceitar</button>
+  </div>
+</div>
 
 <a class="flutua" href="#contato" data-whats="geral" data-flutua aria-label="Falar com a SOMAR no WhatsApp">
   <svg aria-hidden="true"><use href="#i-chat"/></svg>
@@ -1812,6 +1872,15 @@ body.admin-bar .somar .nav { top: 32px; }
   /* 1. RASTREAMENTO */
   window.dataLayer = window.dataLayer || [];
 
+  /* Nada de medição carrega antes do aceite. A escolha fica no navegador. */
+  function lerEscolha() { try { return localStorage.getItem("ck_consent"); } catch (e) { return null; } }
+  var medindo = false;
+  function ligarMedicao() {
+  if (medindo) return;
+  medindo = true;
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" });
+
   if (CFG.metaPixelId && !window.fbq) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -1828,22 +1897,48 @@ body.admin-bar .somar .nav { top: 32px; }
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer',CFG.gtmId);
   }
-  if (CFG.ga4Id && !window.gtag) {
+  if (CFG.ga4Id && !CFG.gtmId) {
     var g = document.createElement("script");
     g.async = true;
     g.src = "https://www.googletagmanager.com/gtag/js?id=" + CFG.ga4Id;
     document.head.appendChild(g);
-    window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
     window.gtag("config", CFG.ga4Id);
   }
+  }
+
+  var avisoCookies = $("[data-cookies]");
+  function mostrarCookies(sim) {
+    if (!avisoCookies) return;
+    avisoCookies.hidden = !sim;
+    raiz.classList.toggle("com-cookies", sim);
+  }
+  var temMedicao = CFG.metaPixelId || CFG.gtmId || CFG.ga4Id;
+  if (temMedicao) {
+    var escolha = lerEscolha();
+    if (escolha === "granted") ligarMedicao();
+    else if (escolha !== "denied") mostrarCookies(true);
+  }
+  $$("[data-cookies-resposta]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var r = b.getAttribute("data-cookies-resposta");
+      try { localStorage.setItem("ck_consent", r); } catch (e) {}
+      mostrarCookies(false);
+      if (r === "granted") ligarMedicao();
+      else if (medindo) location.reload();   // recusou depois de aceitar: recarrega sem medição
+    });
+  });
+  $$("[data-cookies-abrir]").forEach(function (b) {
+    b.addEventListener("click", function () { mostrarCookies(true); $("[data-cookies-resposta]", avisoCookies).focus(); });
+  });
 
   function rastrear(tipo, dados) {
     dados = dados || {};
+    if (!medindo) return;
     try {
-      if (window.fbq) window.fbq("track", tipo === "lead" ? "Lead" : "Contact", dados);
+      if (window.fbq && CFG.metaPixelId) window.fbq("track", tipo === "lead" ? "Lead" : "Contact", dados);
       window.dataLayer.push(Object.assign({ event: "somar_" + tipo }, dados));
-      if (window.gtag && CFG.ga4Id) window.gtag("event", tipo === "lead" ? "generate_lead" : "contact", dados);
+      if (window.gtag) window.gtag("event", tipo === "lead" ? "generate_lead" : "contact", dados);
     } catch (e) {}
   }
 
@@ -1947,6 +2042,23 @@ body.admin-bar .somar .nav { top: 32px; }
 
       window.open(linkWhats(geral, texto), "_blank", "noopener");
       rastrear("lead", { socio: geral.id, interesse: d.interesse });
+
+      if (CFG.leadEmailUrl) {
+        try {
+          fetch(CFG.leadEmailUrl, {
+            method: "POST",
+            keepalive: true,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              nome: d.nome,
+              tel: d.telefone,
+              website: form.website.value,
+              titulo: (d.empresa || d.nome) + " · " + d.interesse,
+              campos: { "Empresa": d.empresa || "não informada", "Quer resolver": d.interesse, "WhatsApp aberto com": geral.nome, "Origem": new URLSearchParams(location.search).get("utm_source") || (document.referrer ? "Referência" : "Direto") }
+            })
+          }).catch(function () {});
+        } catch (e) {}
+      }
 
       if (CFG.webhookUrl) {
         try {
